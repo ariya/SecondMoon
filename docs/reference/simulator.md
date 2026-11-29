@@ -2,8 +2,8 @@
 
 `RobotSimulator` simulates a robot on a laptop. It runs the same interpreter, and
 for now it simulates [telemetry](../robot/telemetry.md),
-[gamepad](../robot/gamepad.md) 1, the [battery](../robot/battery.md), a flywheel
-and a mecanum drivetrain driven by [motors](../robot/motors.md), the
+[gamepad](../robot/gamepad.md) 1, the [battery](../robot/battery.md), a flywheel,
+an intake, a transfer and a mecanum drivetrain driven by [motors](../robot/motors.md), the
 [IMU](../robot/imu.md) and a [Pinpoint](../robot/pinpoint.md). Start it with:
 
 ```bash
@@ -80,6 +80,12 @@ speed faster than a fixed power would, read after about 0.4 s and again after
 
 With [`"run_to_position"`](../robot/motors.md#set_run_mode) it steers to the target, no faster than the power allows,
 and overshoots by about 16% before settling.
+
+The `"intake"` motor picks up the game artifacts, and the `"transfer"` motor
+moves them from the intake to the flywheel. Each is a goBILDA 1150 RPM motor
+with a 145.1-tick encoder, so at full power it turns at about 2780 ticks per second. Their rollers are light, so the
+time constant is 0.1 s, and with `"float"` each coasts to a stop in about a
+second.
 
 Every simulated motor starts with [`"brake"`](../robot/motors.md#set_zero_power_behavior). At power 0 (or velocity 0 with
 [`motor.set_velocity`](../robot/motors.md#set_velocity)), a braking motor slows down with its usual time
