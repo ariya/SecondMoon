@@ -262,9 +262,14 @@ public final class LuaTest {
         t.check("stdin:1: bad argument #1 to 'task.start' (function expected, got number)", "task.start(5)");
 
         // A failing task reports at once: a control loop that died silently is dangerous.
+        // The task waits for `jam`, so the REPL prints "pending" before the failure, not after.
+        t.check("", "jam = false");
         t.buffer.getBuffer().setLength(0);
-        t.repl.feed("task.start(function() error(\"wheel jammed\") end)");
-        Thread.sleep(200);
+        t.repl.feed("task.start(function() while not jam do time.sleep(0.01) end error(\"wheel jammed\") end)");
+        t.repl.feed("jam = true");
+        for (int i = 0; i < 200 && !t.buffer.toString().contains("Task failed"); i++) {
+            Thread.sleep(10);
+        }
         verify("future: pending\n\nTask failed: stdin:1: wheel jammed", t.buffer.toString().trim(), "a failed task is reported");
 
         // A finished task keeps its value.
