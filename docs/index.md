@@ -3,20 +3,21 @@ hide:
   - title
 ---
 
-**Second Moon** is a live coding environment for your
-[FTC robot](https://www.firstinspires.org/programs/ftc/), built for
-rapid iteration.
+**Second Moon** makes programming your
+[FTC robot](https://www.firstinspires.org/programs/ftc/) fast and fun.
 
-Setup takes [just 5 minutes](setup.md) and needs no Java coding. You
-type commands on your laptop, and the robot runs each one
-**right away**. Want to [tune the launcher PID](examples/pidf-tuning.md),
+- **Easy to learn.** Simple Lua, great for beginners.
+- **Live coding.** Instant, no compile or deploy.
+- **Code anywhere.** Phone or tablet, no laptop needed.
+
+Once Second Moon is [running](setup.md), open the
+[Notebook](notebook.md) in a web browser and control the robot right away:
+[tune the launcher PID](examples/pidf-tuning.md),
 [adjust the drivetrain](examples/speed-adjustment.md), or
-[calibrate the odometry](examples/pinpoint-calibration.md)? Change the code **live** and see the results at
-once, **without waiting** to rebuild, redeploy, and restart.
-
-Once Second Moon is [running](setup.md), the robot serves the
-[Notebook](notebook.md) at `192.168.43.1:9002`. Open it in a web
-browser on your laptop, tablet, or phone.
+[calibrate the odometry](examples/pinpoint-calibration.md), and see
+the result at once. No more waiting through the
+[long cycle](https://ftc-docs.firstinspires.org/en/latest/programming_resources/)
+of build, deploy, and restart.
 
 Type a command in the box at the bottom of the page and press `Enter`.
 The command runs on the robot right away, and the result appears below
