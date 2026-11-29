@@ -1,57 +1,102 @@
-# Differences
+# Differences from Lua 5.1
 
-Second Loop borrows its syntax from Clojure but is a much smaller language,
-chosen for driving a robot rather than for general programming. Where
-faithfulness to Clojure and staying small conflict, it stays small.
+Second Moon is a small part of Lua 5.1, chosen for driving a robot rather than
+for general programming. Where being faithful to Lua and staying small
+conflict, it stays small. Anything not listed here works as in Lua 5.1.
 
-## Language
+## Tables and printing
 
-- **No namespaces.** `Math/sin` and `str/join` are simply names of functions.
-- **No regexes or characters.** `str/split` and `str/replace` match plain text,
-  and a string is not a sequence of characters.
-- **Macros are not supported.**
+- **`print` and `tostring` show a table's contents,** such as
+  `{x = 1, y = 2}`, rather than an address such as `table: 0x55d0`.
+- **`pairs` visits keys in the order they were added,** so a loop over a
+  table always goes the same way. In Lua the order is not defined.
+- **Robot functions copy a table they are given.** A list (keys 1 to `n` and
+  nothing else) becomes a list, and any other table a set of keys and values,
+  so a change the function makes does not reach your table, and the other way
+  round.
 
-## Errors
+```lua
+> print({x = 1, y = 2})
+{x = 1, y = 2}
+> for k, v in pairs({c = 3, a = 1, b = 2}) do print(k, v) end
+c	3
+a	1
+b	2
+```
 
-- **`catch` knows three classes:** `Exception` (any error), `ExceptionInfo`
-  (from `ex-info`) and `Throwable` (also stack overflow). A stop request is
-  never caught, and `finally` runs to the end even while stopping.
-- **An error inside a future is printed at once** by the connection that
-  started it, as well as being raised again by `deref`. Printing it only when
-  `deref` runs would risk a dead control loop going unnoticed.
+## Strings
 
-## Collections
+- **No string patterns.** `string.find` searches for plain text only, and
+  `string.gsub`, `string.match` and `string.gmatch` don't exist. A search for
+  text with a pattern character, such as `-` or `.`, needs `true` as the 4th
+  argument: `string.find(s, "-", 1, true)`.
+- **`string.format` uses Java's formatter** for `%f`, `%e` and `%g`, so `%g`
+  keeps its trailing zeros and a half is rounded up:
 
-- **Collections are copied, not shared.** Nothing is ever modified in place, but
-  every change copies the whole collection; there are no persistent data
-  structures. Maps and sets keep the order items were added.
-- **Everything is eager.** `map`, `filter` and `range` build their whole result
-  straight away, so `range` needs an end.
-- **Destructuring** supports `&` and `:as` in vectors and `:keys`, `:or` and
-  `:as` in maps, but not `:strs` or `:syms`.
-- **`doseq`** takes one or more bindings but not the `:when`, `:while` or `:let`
-  modifiers.
-- **`sort`** compares numbers, strings, keywords and vectors of them, but not
-  `nil` or a mix of types. There is no `compare` or `sort-by`.
+```lua
+> string.format("%g", 0.1)
+0.100000
+> string.format("%.0f", 2.5)
+3
+```
 
-## Numbers and time
+- **`#` and `string.len` count characters, not bytes,** so `#"héllo"` is `5`.
 
-- **Numbers are always doubles.** `(+ 1 2)` is `3.0` and `(quot 7 2)` is `3.0`.
-  In `format`, use `%.0f` instead of `%d`.
-- **Dividing by zero is an error**, rather than `##Inf`, so an infinite value
-  never reaches a motor.
-- **Time is in seconds.** `(time/elapsed)` gives seconds since START and
-  `(time/sleep s)` waits in seconds. Java's `System/currentTimeMillis`,
-  `System/nanoTime` and `Thread/sleep` are left out, so no code has to convert
-  milliseconds or nanoseconds.
+## Library
 
-## Atoms and futures
+- **Extra functions:** the robot tables (`motor`, `servo`, `task`, `time` and
+  the others in [Functions](functions.md)), and helpers in `math`:
+  `math.clamp`, `math.deadband`, `math.lerp`, `math.wrap_degrees` and
+  `math.wrap_radians`.
+- **A few things come from later versions of Lua:** `table.unpack` instead of
+  the global `unpack`, `math.atan(y, x)` instead of `math.atan2`,
+  `math.log(x, base)` instead of `math.log10`, and a separator as the 3rd
+  argument of `string.rep`.
+- **An error from a library function gives its full name,** such as
+  `bad argument #1 to 'math.floor'` where Lua says `'floor'`.
+- **Missing functions:**
+  - `select`, `xpcall`, `rawget`, `rawset`, `rawequal`,
+    `setmetatable`, `getmetatable`, `getfenv`, `setfenv` and
+    `collectgarbage`
+  - `string.byte`, `string.char` and `string.dump`
+  - `math.cosh`, `math.sinh`, `math.tanh`, `math.frexp`, `math.ldexp` and
+    `math.modf`
+  - `table.maxn`
+  - `require`, `load`, `loadstring` and `dofile`
+  - the `io`, `os`, `debug` and `coroutine` libraries
 
-- **`atom?`** tells whether a value is an atom; Clojure has no such function.
-- **`name` also takes a function** and gives the name it was defined with, or
-  `nil` for an unnamed one. `task/start` uses it to tell tasks apart.
-- **Atoms** have no watches or validators, and no `add-watch`. To react to a
-  change, read the atom in the loop, which already does that once per round.
-- **`future-cancel` waits** (up to a second) for the future's thread to end, so
-  a cancelled loop cannot take one more step, such as setting a motor's power,
-  after the call returns.
+Time comes from [`time.elapsed()` and `time.sleep(s)`](../robot/time.md), both
+in seconds, rather than from `os.clock` and `os.time`.
+
+## Left out of the language
+
+- varargs (`...`)
+- metatables
+- coroutines: use a [task](../robot/task.md) instead
+
+The additions of Lua 5.2 and later, such as `goto`, integers, the `//`
+operator and bitwise operators, are not there either.
+
+```lua
+> function f(...) return 1 end
+stdin:1: varargs (...) are not supported
+> setmetatable
+nil
+```
+
+## Tasks
+
+Lua runs one thing at a time, but a [task](../robot/task.md) runs at the same
+time as the REPL and other tasks.
+
+- **Globals are shared** by every connection and every task, so a change at
+  the REPL reaches a running task at once.
+- **An error in a task is printed at once** as `Task failed: ...` by the
+  connection that started it, so a dead control loop does not go unnoticed.
+- **`pcall` never catches a stop.** `task.stop()` and STOP on the Driver Hub
+  always end the code, even inside a `pcall`.
+
+## The REPL
+
+- **An expression shows its values,** as in the Lua 5.3 REPL, so there is no
+  need for `=` in front of it as in Lua 5.1. A statement shows nothing.

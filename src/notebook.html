@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Second Loop</title>
+<title>Second Moon</title>
 <style>
 :root {
   --bg: #fafafa; --fg: #1f2328; --muted: #6e7781; --cell: #fff; --border: #d0d7de;
@@ -80,7 +80,7 @@ try {
 </head>
 <body>
 <header>
-  <h1>Second Loop</h1>
+  <h1>Second Moon</h1>
   <div id="status">Connecting…</div>
   <button id="reconnect" hidden>Reconnect</button>
   <button id="clear" title="Remove all cells">Clear</button>
@@ -94,13 +94,14 @@ try {
   <div class="cell" id="prompt">
     <div class="label">[ ]:</div>
     <textarea id="input" rows="1" spellcheck="false" autocomplete="off" autofocus></textarea>
-    <div class="hint">Enter runs a complete form · Shift+Enter adds a line · Up/Down recall history · click a cell to copy it</div>
+    <div class="hint">Enter runs a complete statement · Shift+Enter adds a line · Up/Down recall history · click a cell to copy it</div>
   </div>
 </main>
 <script>
 "use strict";
-var PROMPT = "user=> ";
-var ERRORS = ["Syntax error", "Execution error", "Future failed."];
+var PROMPT = "> ";
+// Lua puts the place first, such as "stdin:1: attempt to call a nil value".
+var ERRORS = [/^stdin:\d+: /, /^prelude:\d+: /, /^Task failed: /, /^error: /];
 var notebook = document.getElementById("notebook");
 var input = document.getElementById("input");
 var statusLine = document.getElementById("status");
@@ -136,30 +137,50 @@ themeButton.addEventListener("click", function () {
 systemDark.addEventListener("change", showTheme);
 showTheme();
 
-// Same rule as the terminal: every bracket and string closed.
+// Whether Enter should run the code: every block closed by its end (or
+// until), and every bracket, string and long comment closed. The robot
+// decides for itself; this only saves sending half a function.
 function isComplete(text) {
-  var depth = 0, i = 0, n = text.length;
+  var depth = 0, i = 0, n = text.length, m;
+  var LONG = /^\[(=*)\[/;
   while (i < n) {
-    var c = text[i];
-    if (c === ";") {
-      while (i < n && text[i] !== "\n") i++;
-    } else if (c === '"') {
+    var c = text[i], rest = text.slice(i);
+    if (rest.slice(0, 2) === "--") {
+      if ((m = LONG.exec(rest.slice(2)))) {
+        var close = text.indexOf("]" + m[1] + "]", i + 2 + m[0].length);
+        if (close < 0) return false;
+        i = close + m[1].length + 2;
+      } else {
+        while (i < n && text[i] !== "\n") i++;
+      }
+    } else if ((m = LONG.exec(rest))) {
+      var end = text.indexOf("]" + m[1] + "]", i + m[0].length);
+      if (end < 0) return false;
+      i = end + m[1].length + 2;
+    } else if (c === '"' || c === "'") {
       i++;
-      while (i < n && text[i] !== '"') { if (text[i] === "\\") i++; i++; }
+      while (i < n && text[i] !== c && text[i] !== "\n") { if (text[i] === "\\") i++; i++; }
       if (i >= n) return false;
-    } else if ("([{".indexOf(c) >= 0) {
-      depth++;
-    } else if (")]}".indexOf(c) >= 0) {
-      if (--depth < 0) return true;
+      i++;
+    } else if (/[A-Za-z_]/.test(c)) {
+      var word = /^[A-Za-z_][A-Za-z0-9_]*/.exec(rest)[0];
+      // elseif closes one block and its then opens the next.
+      if (word === "function" || word === "do" || word === "then" || word === "repeat") depth++;
+      else if (word === "end" || word === "until" || word === "elseif") depth--;
+      i += word.length;
+    } else {
+      if ("([{".indexOf(c) >= 0) depth++;
+      else if (")]}".indexOf(c) >= 0) depth--;
+      i++;
     }
-    i++;
+    if (depth < 0) return true;     // too many closers: let the robot report it
   }
   return depth <= 0;
 }
 
 // The robot's output without its prompts, including one still arriving.
 function clean(raw) {
-  var s = raw.replace(/\r\n/g, "\n").replace(/^(user=> )+/gm, "");
+  var s = raw.replace(/\r\n/g, "\n").replace(/^(> )+/gm, "");
   for (var k = PROMPT.length - 1; k > 0; k--) {
     var tail = PROMPT.slice(0, k);
     if (s.slice(-k) === tail && (s.length === k || s[s.length - k - 1] === "\n")) {
@@ -176,7 +197,7 @@ function paint(pre, raw) {
   if (!text) return;
   text.split("\n").forEach(function (line, i) {
     if (i) pre.appendChild(document.createTextNode("\n"));
-    var isError = ERRORS.some(function (e) { return line.indexOf(e) === 0; });
+    var isError = ERRORS.some(function (e) { return e.test(line); });
     if (isError) {
       var span = document.createElement("span");
       span.className = "err";
@@ -208,23 +229,24 @@ function receive(text) {
   if (follow) scrollDown();
 }
 
-// Keep in sync with the special forms in Interp.java.
-var SPECIAL = /^(quote|if|do|def|defonce|let|fn|defn|cond|loop|recur|while|dotimes|doseq|try|catch|finally|time|future|when|when-not|if-not|if-let|when-let|case|->|->>|doc|and|or)$/;
-var TOKEN = /(;[^\n]*)|("(?:\\.|[^"\\])*"?)|(:[^\s()\[\]{}"';]+)|(-?\d+(?:\.\d+)?)(?=[\s()\[\]{}]|$)|([^\s()\[\]{}"';]+)|([()\[\]{}])/g;
+// Lua's keywords, as in LuaLexer.java.
+var KEYWORDS = /^(and|break|do|else|elseif|end|for|function|if|in|local|not|or|repeat|return|then|until|while)$/;
+var TOKEN = /(--\[(=*)\[[\s\S]*?(?:\]\2\]|$)|--[^\n]*)|("(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?|\[(=*)\[[\s\S]*?(?:\]\4\]|$))|(0[xX][0-9a-fA-F]+|(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)|([A-Za-z_][A-Za-z0-9_]*)|([()\[\]{}])/g;
 
 // Builds spans with textContent, so the code is never parsed as HTML.
 function highlight(el, code) {
   el.textContent = "";
-  var last = 0, m, head = false;
+  var last = 0, m;
   TOKEN.lastIndex = 0;
   while ((m = TOKEN.exec(code))) {
+    if (m[0] === "") { TOKEN.lastIndex++; continue; }
     if (m.index > last) el.appendChild(document.createTextNode(code.slice(last, m.index)));
-    var cls = m[1] ? "t-comment" : m[2] ? "t-string" : m[3] ? "t-keyword" : m[4] ? "t-number"
-      : m[5] ? (SPECIAL.test(m[5]) || /^[-+*\/<>=!]+$/.test(m[5]) ? "t-special" : /^(true|false|nil)$/.test(m[5]) ? "t-number"
-        : head ? "t-op" : "")
+    var name = m[6];
+    // A name followed by "(", such as motor.set_power(, is a function being called.
+    var called = name && /^\s*[("{]/.test(code.slice(TOKEN.lastIndex));
+    var cls = m[1] ? "t-comment" : m[3] ? "t-string" : m[5] ? "t-number"
+      : name ? (KEYWORDS.test(name) ? "t-special" : /^(true|false|nil)$/.test(name) ? "t-number" : called ? "t-op" : "")
       : "t-paren";
-    // The symbol right after "(" is the function being called.
-    head = m[0] === "(";
     if (cls) {
       var span = document.createElement("span");
       span.className = cls;
@@ -301,9 +323,9 @@ function run() {
   setInput("");
   scrollDown();
   fetch("/eval?session=" + session, { method: "POST", body: code }).then(function (r) {
-    if (!r.ok) receive("Execution error: not connected to the robot\n");
+    if (!r.ok) receive("error: not connected to the robot\n");
   }, function () {
-    receive("Execution error: lost contact with the robot\n");
+    receive("error: lost contact with the robot\n");
   });
 }
 

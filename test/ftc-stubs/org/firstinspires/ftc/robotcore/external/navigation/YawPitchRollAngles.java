@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.robotcore.external.navigation;
 
-/** Stand-in for the FTC SDK class; only what Second Loop uses. Angles are kept in degrees. */
+/** Stand-in for the FTC SDK class; only what Second Moon uses. Angles are kept in degrees. */
 public class YawPitchRollAngles {
     private final double yaw;
     private final double pitch;

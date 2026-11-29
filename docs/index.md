@@ -3,7 +3,7 @@ hide:
   - title
 ---
 
-**Second Loop** is a live coding environment for your
+**Second Moon** is a live coding environment for your
 [FTC robot](https://www.firstinspires.org/programs/ftc/), built for
 rapid iteration.
 
@@ -14,7 +14,7 @@ type commands on your laptop, and the robot runs each one
 [calibrate the odometry](examples/pinpoint-calibration.md)? Change the code **live** and see the results at
 once, **without waiting** to rebuild, redeploy, and restart.
 
-Once Second Loop is [running](setup.md), the robot serves the
+Once Second Moon is [running](setup.md), the robot serves the
 [Notebook](notebook.md) at `192.168.43.1:9002`. Open it in a web
 browser on your laptop, tablet, or phone.
 
@@ -25,13 +25,13 @@ it. Press `Up` and `Down` to bring back earlier commands.
 ![Notebook window](notebook.png){ .screenshot width="749" }
 
 The examples in this manual are written as a transcript. What you type
-comes after `user=>`, and the result appears on the next line.
+comes after the `> ` prompt, and the result appears on the next lines.
 
 First, ask the robot for its [battery voltage](robot/battery.md):
 
-```clojure
-user=> (battery/voltage)
-12.84
+```lua
+> battery.voltage()
+12.7
 ```
 
 The answer comes from the robot itself, in volts.
@@ -39,12 +39,13 @@ The answer comes from the robot itself, in volts.
 Next, show a few messages in the [telemetry](robot/telemetry.md) on
 the Driver Hub:
 
-```clojure
-user=> (telemetry/add-line "Hello from my computer")
-nil
-user=> (telemetry/add-line "Battery" (battery/voltage))
-nil
+```lua
+> telemetry.add_line("Hello from my computer")
+> telemetry.add_line("Battery", battery.voltage())
 ```
+
+These lines print nothing in the notebook: their result appears on the
+Driver Hub instead.
 
 From here, the examples build up step by step:
 [reading the robot heading](examples/heading.md),

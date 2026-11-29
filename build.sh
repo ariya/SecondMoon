@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds build/SecondLoop.java, runs the tests, and checks that the
+# Builds build/SecondMoon.java, runs the tests, and checks that the
 # single file compiles (against stand-ins for the FTC SDK classes).
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -12,32 +12,32 @@ fi
 # Java 8 language level, the most OnBot Java can be assumed to accept.
 JAVAC+=(-source 8 -target 8 -Xlint:-options -encoding UTF-8)
 
-python3 tools/amalgamate.py build/SecondLoop.java
+python3 tools/amalgamate.py build/SecondMoon.java
 
 rm -rf build/classes build/check build/runtime-check
 # The FTC stand-ins let src/ftc modules compile and be tested off the robot.
 STUBS=$(find test/ftc-stubs -name '*.java')
-"${JAVAC[@]}" -d build/classes $STUBS src/secondloop/*.java src/clojure/*.java src/ftc/*.java build/gen/*.java test/secondloop/*.java
-# The runtime and the modules must not depend on Clojure, so another language can reuse them.
-"${JAVAC[@]}" -d build/runtime-check $STUBS src/secondloop/*.java src/ftc/*.java build/gen/*.java
-cp test/secondloop/robot-simulator.html build/classes/secondloop/ # the web UI of RobotSimulator
-java -cp build/classes secondloop.ReplTest
-java -cp build/classes secondloop.GamepadTest
-java -cp build/classes secondloop.TelemetryTest
-java -cp build/classes secondloop.SimTelemetryTest
-java -cp build/classes secondloop.MotorTest
-java -cp build/classes secondloop.SimMotorTest
-java -cp build/classes secondloop.SimDrivetrainTest
-java -cp build/classes secondloop.ServoTest
-java -cp build/classes secondloop.BatteryTest
-java -cp build/classes secondloop.SimBatteryTest
-java -cp build/classes secondloop.ImuTest
-java -cp build/classes secondloop.SimImuTest
-java -cp build/classes secondloop.PinpointTest
-java -cp build/classes secondloop.SimPinpointTest
-java -cp build/classes secondloop.SimWebUiTest
-java -cp build/classes secondloop.PublishTest
-java -cp build/classes secondloop.NotebookTest
+"${JAVAC[@]}" -d build/classes $STUBS src/secondmoon/*.java src/lua/*.java src/ftc/*.java build/gen/*.java test/secondmoon/*.java
+# The runtime and the modules must not depend on a language, so each language can reuse them.
+"${JAVAC[@]}" -d build/runtime-check $STUBS src/secondmoon/*.java src/ftc/*.java build/gen/*.java
+cp test/secondmoon/robot-simulator.html build/classes/secondmoon/ # the web UI of RobotSimulator
+java -cp build/classes secondmoon.LuaTest
+java -cp build/classes secondmoon.GamepadTest
+java -cp build/classes secondmoon.TelemetryTest
+java -cp build/classes secondmoon.SimTelemetryTest
+java -cp build/classes secondmoon.MotorTest
+java -cp build/classes secondmoon.SimMotorTest
+java -cp build/classes secondmoon.SimDrivetrainTest
+java -cp build/classes secondmoon.ServoTest
+java -cp build/classes secondmoon.BatteryTest
+java -cp build/classes secondmoon.SimBatteryTest
+java -cp build/classes secondmoon.ImuTest
+java -cp build/classes secondmoon.SimImuTest
+java -cp build/classes secondmoon.PinpointTest
+java -cp build/classes secondmoon.SimPinpointTest
+java -cp build/classes secondmoon.SimWebUiTest
+java -cp build/classes secondmoon.PublishTest
+java -cp build/classes secondmoon.NotebookTest
 
-"${JAVAC[@]}" -d build/check $STUBS build/SecondLoop.java
-echo "build/SecondLoop.java compiles."
+"${JAVAC[@]}" -d build/check $STUBS build/SecondMoon.java
+echo "build/SecondMoon.java compiles."

@@ -1,6 +1,6 @@
 package com.qualcomm.robotcore.eventloop.opmode;
 
-/** Compile-only stand-in for the FTC SDK class; only what Second Loop uses. */
+/** Compile-only stand-in for the FTC SDK class; only what Second Moon uses. */
 public abstract class LinearOpMode extends OpMode {
     public abstract void runOpMode() throws InterruptedException;
 

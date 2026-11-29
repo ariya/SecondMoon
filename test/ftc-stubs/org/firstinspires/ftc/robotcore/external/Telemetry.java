@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.robotcore.external;
 
-/** Stand-in for the FTC SDK interface; only what Second Loop uses. */
+/** Stand-in for the FTC SDK interface; only what Second Moon uses. */
 public interface Telemetry {
     Item addData(String caption, Object value);
 

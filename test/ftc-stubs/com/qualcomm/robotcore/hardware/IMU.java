@@ -2,7 +2,7 @@ package com.qualcomm.robotcore.hardware;
 
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 
-/** Stand-in for the FTC SDK interface; only what Second Loop uses. */
+/** Stand-in for the FTC SDK interface; only what Second Moon uses. */
 public interface IMU {
     /** Stand-in for the SDK class; tests read the orientation back. */
     class Parameters {

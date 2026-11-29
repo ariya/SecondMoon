@@ -2,7 +2,7 @@ package com.qualcomm.hardware.rev;
 
 import com.qualcomm.robotcore.hardware.ImuOrientationOnRobot;
 
-/** Stand-in for the FTC SDK class; only what Second Loop uses. */
+/** Stand-in for the FTC SDK class; only what Second Moon uses. */
 public class RevHubOrientationOnRobot implements ImuOrientationOnRobot {
     public enum LogoFacingDirection {
         UP, DOWN, LEFT, RIGHT, FORWARD, BACKWARD

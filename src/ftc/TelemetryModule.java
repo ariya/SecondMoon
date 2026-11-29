@@ -1,4 +1,4 @@
-package secondloop;
+package secondmoon;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * (telemetry/add-line "power" 0.5) and (telemetry/clear): lines shown on the
+ * telemetry.add_line("power", 0.5) and telemetry.clear(): lines shown on the
  * Driver Hub. The SDK's Telemetry is not thread-safe and REPL code runs
  * on other threads, so the functions only edit this list; the OpMode thread
  * draws it with render() on every status update.
@@ -21,10 +21,10 @@ public final class TelemetryModule {
     private boolean headerShown = true;
 
     public void install(Env env) {
-        Builtins.define(env, new Builtin("telemetry/add-line") {
+        Builtins.define(env, new Builtin("telemetry.add_line") {
             @Override
             public Object invoke(Interp interp, Object[] args) {
-                // Same as println, so a line reads the same on the Driver Hub as in the REPL.
+                // Values are joined with spaces, which read better than tabs on the Driver Hub.
                 StringBuilder sb = new StringBuilder();
                 for (int i = 0; i < args.length; i++) {
                     if (i > 0) {
@@ -36,7 +36,7 @@ public final class TelemetryModule {
                 return null;
             }
         });
-        Builtins.define(env, new Builtin("telemetry/clear") {
+        Builtins.define(env, new Builtin("telemetry.clear") {
             @Override
             public Object invoke(Interp interp, Object[] args) {
                 checkArity(args, 0, 0);

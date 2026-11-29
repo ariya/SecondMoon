@@ -23,5 +23,5 @@ jobs:
         run: ./build.sh
       - uses: actions/upload-artifact@v7
         with:
-          name: SecondLoop.java
-          path: build/SecondLoop.java
+          name: SecondMoon.java
+          path: build/SecondMoon.java

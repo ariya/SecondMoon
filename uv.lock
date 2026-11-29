@@ -256,7 +256,7 @@ wheels = [
 ]
 
 [[package]]
-name = "secondloop-docs"
+name = "secondmoon-docs"
 version = "0.0.1"
 source = { virtual = "." }
 

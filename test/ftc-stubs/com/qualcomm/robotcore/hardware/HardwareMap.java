@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/** Stand-in for the FTC SDK class; only what Second Loop uses. Tests override tryGet. */
+/** Stand-in for the FTC SDK class; only what Second Moon uses. Tests override tryGet. */
 public class HardwareMap {
     public DeviceMapping<VoltageSensor> voltageSensor = new DeviceMapping<VoltageSensor>();
 

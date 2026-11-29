@@ -16,20 +16,21 @@ in opposite directions:
 Assuming the two motors are named `left_drive` and `right_drive`, this loop
 adds the turn to the left side and subtracts it from the right side:
 
-```clojure
-(defn drive-tank []
-  (motor/set-direction "left_drive" :reverse)
-  (motor/set-zero-power-behavior "left_drive" :brake)
-  (motor/set-zero-power-behavior "right_drive" :brake)
-  (loop []
-    (let [pad     (gamepad 1)
-          forward (- (:left-stick-y pad))
-          turn    (:right-stick-x pad)
-          d       (max (+ (abs forward) (abs turn)) 1)]
-      (motor/set-power "left_drive" (/ (+ forward turn) d))
-      (motor/set-power "right_drive" (/ (- forward turn) d)))
-    (time/sleep 0.02)                          ;; 50 times/sec
-    (recur)))
+```lua
+function drive_tank()
+  motor.set_direction("left_drive", "reverse")
+  motor.set_zero_power_behavior("left_drive", "brake")
+  motor.set_zero_power_behavior("right_drive", "brake")
+  while true do
+    local pad = gamepad(1)
+    local forward = -pad.left_stick_y
+    local turn = pad.right_stick_x
+    local d = math.max(math.abs(forward) + math.abs(turn), 1)
+    motor.set_power("left_drive", (forward + turn) / d)
+    motor.set_power("right_drive", (forward - turn) / d)
+    time.sleep(0.02)  -- 50 times a second
+  end
+end
 ```
 
 The two motors face opposite ways, so one of them is reversed. If the robot
@@ -38,15 +39,15 @@ spins in place or drives backward, reverse `right_drive` instead of
 negates it (see [Gamepad](../robot/gamepad.md)). A power must stay between -1
 and 1, so if `forward` and `turn` add up to more than 1, both powers are scaled
 down together. Both motors brake at power 0, so the robot stops as soon as you
-let go of the sticks, instead of rolling on (see [set-zero-power-behavior](../robot/motors.md#set-zero-power-behavior)).
+let go of the sticks, instead of rolling on (see [set_zero_power_behavior](../robot/motors.md#set_zero_power_behavior)).
 
 Paste the code into the notebook and run it, then start driving:
 
-```clojure
-user=> (drive-tank)
+```lua
+> drive_tank()
 ```
 
-That's it, about a dozen lines of code, and the robot is ready to drive. The loop
+That's it: about a dozen lines of code, and the robot is ready to drive. The loop
 keeps going until you press STOP on the Driver Hub.
 
 Next, a [mecanum drivetrain](mecanum-drive.md) with four motors, driven both

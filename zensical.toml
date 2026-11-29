@@ -1,8 +1,8 @@
 [project]
-site_name = "Second Loop"
-site_url = "https://secondloop.io/"
-repo_url = "https://github.com/ariya/SecondLoop"
-repo_name = "ariya/SecondLoop"
+site_name = "Second Moon"
+site_url = "https://secondmoon.dev/"
+repo_url = "https://github.com/ariya/SecondMoon"
+repo_name = "ariya/SecondMoon"
 docs_dir = "docs"
 site_dir = "site"
 nav = [
@@ -26,13 +26,10 @@ nav = [
     { "Syntax" = "language/basics.md" },
     { "Functions" = "language/functions.md" },
     { "Branching" = "language/branching.md" },
-    { "Loop" = "language/loops.md" },
-    { "Exceptions" = "language/exceptions.md" },
-    { "Errors" = "language/errors.md" },
-    { "Collections" = "language/collections.md" },
-    { "Atom" = "language/atom.md" },
-    { "Futures" = "language/futures.md" },
+    { "Loops" = "language/loops.md" },
+    { "Tables" = "language/tables.md" },
     { "Strings" = "language/strings.md" },
+    { "Errors" = "language/errors.md" },
   ] },
   { "On the Robot" = [
     { "Telemetry" = "robot/telemetry.md" },

@@ -1,4 +1,4 @@
-package secondloop;
+package secondmoon;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.CRServo;
@@ -6,11 +6,11 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 
 /**
- * (servo/set-position "claw" 0.3), (servo/position "claw"),
- * (servo/set-direction "claw" :reverse) and (servo/direction "claw"):
+ * servo.set_position("claw", 0.3), servo.position("claw"),
+ * servo.set_direction("claw", "reverse") and servo.direction("claw"):
  * standard servos by their name in the robot configuration.
- * (crservo/set-power "intake" 0.5), (crservo/power "intake"),
- * (crservo/set-direction "intake" :reverse) and (crservo/direction "intake"):
+ * crservo.set_power("intake", 0.5), crservo.power("intake"),
+ * crservo.set_direction("intake", "reverse") and crservo.direction("intake"):
  * continuous rotation servos, which the SDK drives like a motor without an
  * encoder.
  * Like motor calls, servo calls can come from any thread: the SDK already
@@ -21,7 +21,7 @@ public final class ServoModule {
     }
 
     public static void install(Env env, final OpMode opMode) {
-        Builtins.define(env, new Builtin("servo/set-position") {
+        Builtins.define(env, new Builtin("servo.set_position") {
             @Override
             public Object invoke(Interp interp, Object[] args) {
                 checkArity(args, 2, 2);
@@ -30,46 +30,46 @@ public final class ServoModule {
                 // Also rejects NaN. The SDK would quietly clip an out-of-range
                 // position, hiding a mistake in a formula.
                 if (!(position >= 0 && position <= 1)) {
-                    throw new ScriptError(name() + " expects a position from 0.0 to 1.0, got: " + Printer.print(args[1]));
+                    throw new ScriptError(name() + " expects a position from 0 to 1, got: " + Printer.print(args[1]));
                 }
                 servo.setPosition(position);
                 return position;
             }
         });
-        Builtins.define(env, new Builtin("servo/position") {
+        Builtins.define(env, new Builtin("servo.position") {
             @Override
             public Object invoke(Interp interp, Object[] args) {
                 checkArity(args, 1, 1);
                 return lookup(opMode, args[0], name()).getPosition();
             }
         });
-        Builtins.define(env, new Builtin("servo/set-direction") {
+        Builtins.define(env, new Builtin("servo.set_direction") {
             @Override
             public Object invoke(Interp interp, Object[] args) {
                 checkArity(args, 2, 2);
                 Servo servo = lookup(opMode, args[0], name());
                 Servo.Direction direction;
-                if (Keyword.of("forward").equals(args[1])) {
+                if ("forward".equals(Builtins.option(args[1]))) {
                     direction = Servo.Direction.FORWARD;
-                } else if (Keyword.of("reverse").equals(args[1])) {
+                } else if ("reverse".equals(Builtins.option(args[1]))) {
                     direction = Servo.Direction.REVERSE;
                 } else {
-                    throw new ScriptError(name() + " expects :forward or :reverse, got: " + Printer.print(args[1]));
+                    throw new ScriptError(name() + " expects \"forward\" or \"reverse\", got: " + Printer.print(args[1]));
                 }
                 servo.setDirection(direction);
                 return args[1];
             }
         });
-        Builtins.define(env, new Builtin("servo/direction") {
+        Builtins.define(env, new Builtin("servo.direction") {
             @Override
             public Object invoke(Interp interp, Object[] args) {
                 checkArity(args, 1, 1);
                 Servo.Direction direction = lookup(opMode, args[0], name()).getDirection();
-                return Keyword.of(direction == Servo.Direction.REVERSE ? "reverse" : "forward");
+                return direction == Servo.Direction.REVERSE ? "reverse" : "forward";
             }
         });
 
-        Builtins.define(env, new Builtin("crservo/set-power") {
+        Builtins.define(env, new Builtin("crservo.set_power") {
             @Override
             public Object invoke(Interp interp, Object[] args) {
                 checkArity(args, 2, 2);
@@ -77,42 +77,42 @@ public final class ServoModule {
                 double power = Builtins.toNumber(args[1], name());
                 // Also rejects NaN, which must never reach a servo.
                 if (!(power >= -1 && power <= 1)) {
-                    throw new ScriptError(name() + " expects a power from -1.0 to 1.0, got: " + Printer.print(args[1]));
+                    throw new ScriptError(name() + " expects a power from -1 to 1, got: " + Printer.print(args[1]));
                 }
                 servo.setPower(power);
                 return power;
             }
         });
-        Builtins.define(env, new Builtin("crservo/power") {
+        Builtins.define(env, new Builtin("crservo.power") {
             @Override
             public Object invoke(Interp interp, Object[] args) {
                 checkArity(args, 1, 1);
                 return lookupCr(opMode, args[0], name()).getPower();
             }
         });
-        Builtins.define(env, new Builtin("crservo/set-direction") {
+        Builtins.define(env, new Builtin("crservo.set_direction") {
             @Override
             public Object invoke(Interp interp, Object[] args) {
                 checkArity(args, 2, 2);
                 CRServo servo = lookupCr(opMode, args[0], name());
                 DcMotorSimple.Direction direction;
-                if (Keyword.of("forward").equals(args[1])) {
+                if ("forward".equals(Builtins.option(args[1]))) {
                     direction = DcMotorSimple.Direction.FORWARD;
-                } else if (Keyword.of("reverse").equals(args[1])) {
+                } else if ("reverse".equals(Builtins.option(args[1]))) {
                     direction = DcMotorSimple.Direction.REVERSE;
                 } else {
-                    throw new ScriptError(name() + " expects :forward or :reverse, got: " + Printer.print(args[1]));
+                    throw new ScriptError(name() + " expects \"forward\" or \"reverse\", got: " + Printer.print(args[1]));
                 }
                 servo.setDirection(direction);
                 return args[1];
             }
         });
-        Builtins.define(env, new Builtin("crservo/direction") {
+        Builtins.define(env, new Builtin("crservo.direction") {
             @Override
             public Object invoke(Interp interp, Object[] args) {
                 checkArity(args, 1, 1);
                 DcMotorSimple.Direction direction = lookupCr(opMode, args[0], name()).getDirection();
-                return Keyword.of(direction == DcMotorSimple.Direction.REVERSE ? "reverse" : "forward");
+                return direction == DcMotorSimple.Direction.REVERSE ? "reverse" : "forward";
             }
         });
     }

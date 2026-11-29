@@ -1,227 +1,278 @@
 # Functions
 
-`defn` names a function; the parameter vector comes next, then the body:
+`function` names a function. The parameters come in brackets, then the body,
+then `end`. `return` gives the result:
 
-```clojure
-user=> (defn double [x] (* x 2))
-#'user/double
-user=> (double 3)
-6.0
+```lua
+> function double(x) return x * 2 end
+> double(3)
+6
 ```
 
-The body's last form is the result, so most functions need no `return`. The same
-shape gives `triple`:
+A longer function reads better over several lines. Paste it as one input:
 
-```clojure
-user=> (defn triple [x] (* x 3))
-#'user/triple
-user=> (triple 3)
-9.0
+```lua
+function greet(name)
+  return "Hello, " .. name
+end
 ```
 
-Strings go through the same `defn`; here `str` joins the pieces:
-
-```clojure
-user=> (defn greet [name] (str "Hello, " name))
-#'user/greet
-user=> (greet "Ary")
-"Hello, Ary"
+```lua
+> greet("Ary")
+Hello, Ary
 ```
 
-## Arities
+A function without `return` gives no value, so the REPL shows nothing after
+the call:
 
-Start with the smallest useful robot function:
-
-```clojure
-user=> (defn drive [left right] (println "left" left "right" right))
-#'user/drive
-user=> (drive 0.3 0.4)
-left 0.3 right 0.4
-nil
+```lua
+> function drive(left, right) print("left", left, "right", right) end
+> drive(0.3, 0.4)
+left	0.3	right	0.4
 ```
 
-Driving straight is the common case, so add a one-argument arity that calls the
-two-argument one:
+## Missing and extra arguments
 
-```clojure
-(defn drive
-  "Sets the drive power; one value drives straight."
-  ([power] (drive power power))
-  ([left right] (println "left" left "right" right)))
+A missing argument is `nil`, and an extra one is ignored:
+
+```lua
+> drive(0.5)
+left	0.5	right	nil
+> drive(0.1, 0.2, 0.3)
+left	0.1	right	0.2
 ```
 
-```clojure
-user=> (drive 0.5)
-left 0.5 right 0.5
-nil
+So `or` gives a missing argument a default value. Here, one value drives
+straight:
+
+```lua
+function drive(left, right)
+  right = right or left
+  print("left", left, "right", right)
+end
 ```
 
-Each arity has its own parameter vector. Two arities cannot have the same
-number of parameters.
-
-## Doc strings
-
-The string after the name is documentation, not code. `(doc name)` prints the
-arities and the doc string:
-
-```clojure
-user=> (doc drive)
--------------------------
-drive
-([power] [left right])
-  Sets the drive power; one value drives straight.
-nil
+```lua
+> drive(0.5)
+left	0.5	right	0.5
 ```
 
-`doc` prints rather than returns, so the trailing `nil` is its value. Functions
-written in Java, such as `+`, have no doc string; the robot helpers in the
-prelude do, e.g. `(doc clamp)` shows how to call it.
+## Named arguments
 
-## Variadic functions
+When a function takes one table, the parentheses can be left out:
+`f{...}` is the same as `f({...})`. The table's fields then act as named
+arguments, so they can be given in any order and cannot be swapped by
+mistake. The robot's setup functions work this way:
 
-`&` collects the remaining arguments into a list:
-
-```clojure
-user=> (defn total [& xs] (reduce + xs))
-#'user/total
-user=> (total 1 2 3)
-6.0
+```lua
+> imu.init{logo = "up", usb = "backward"}
+> pinpoint.init{pods = "4_bar", x_offset = -3, y_offset = -7}
+ready
 ```
 
-Combined with map destructuring this gives keyword arguments:
+A function of your own reads the fields from its one argument:
 
-```clojure
-(defn arm [angle & {:keys [speed] :or {speed 0.5}}]
-  [angle speed])
+```lua
+function drive(args)
+  local right = args.right or args.left
+  print("left", args.left, "right", right)
+end
 ```
 
-```clojure
-user=> (arm 30)
-[30.0 0.5]
-user=> (arm 30 :speed 1)
-[30.0 1.0]
+```lua
+> drive{left = 0.5}
+left	0.5	right	0.5
 ```
 
-`(arm 30 :speed 1)` passes the map `{:speed 1}` as the rest arguments, and the
-map pattern destructures it. `:or` supplies the default for a missing key.
+## Several return values
 
-## Destructuring
+A function can return several values. Set several variables to catch them:
 
-`let` and function parameters can unpack a collection instead of naming the
-whole thing. Vectors unpack by position:
-
-```clojure
-user=> (let [[x y heading] [10 20 90]] [x y heading])
-[10.0 20.0 90.0]
+```lua
+function min_max(a, b)
+  if a < b then
+    return a, b
+  end
+  return b, a
+end
 ```
 
-`&` takes the rest, and `:as` keeps the whole value:
-
-```clojure
-user=> (let [[first & others :as all] [1 2 3]] [first others all])
-[1.0 (2.0 3.0) [1.0 2.0 3.0]]
+```lua
+> min_max(5, 2)
+2	5
+> low, high = min_max(5, 2)
+> high
+5
 ```
 
-Maps unpack by key, with defaults and nesting:
+## Local functions
 
-```clojure
-(defn drive-summary [{:keys [forward strafe turn] :or {strafe 0}}]
-  [forward strafe turn])
+`local function` makes a function that only the code around it can see. Use
+it for a small helper inside a bigger function:
+
+```lua
+function arm_power(target, angle)
+  local function limit(x)
+    return math.clamp(x, -0.5, 0.5)
+  end
+  return limit((target - angle) * 0.02)
+end
 ```
 
-```clojure
-user=> (drive-summary {:forward 0.5 :turn -0.2})
-[0.5 0.0 -0.2]
+```lua
+> arm_power(90, 30)
+0.5
+> arm_power(90, 80)
+0.2
 ```
 
-Patterns nest to any depth, which suits a robot configuration map:
+At the REPL, a `local function` is gone after the input it was typed in, the
+same as a `local` variable (see [Syntax](basics.md#globals-and-locals)).
 
-```clojure
-user=> (let [{{:keys [angle]} :arm} {:arm {:angle 30}}] angle)
-30.0
-```
+## Functions are values
 
-`:strs` and `:syms` are not supported. See
-[Differences](../reference/differences.md).
+A function is a value like a number, so you can put it in a variable, pass it
+to another function, or keep it in a [table](tables.md). `function(...) ... end`
+without a name makes a function on the spot:
 
-## Higher-order functions
-
-`fn` makes a function without naming it, which is how you pass behaviour to
-`map` and friends:
-
-```clojure
-user=> (map (fn [x] (* x 2)) [1 2 3])
-(2.0 4.0 6.0)
-```
-
-`#(...)` is a shorter way to write a small `fn`. Inside it, `%` is the
-argument; with more than one, use `%1`, `%2` and so on, and `%&` for the rest:
-
-```clojure
-user=> (map #(* % 2) [1 2 3])
-(2.0 4.0 6.0)
-user=> (#(+ %1 %2) 3 4)
-7.0
-```
-
-The body is one call, so `#(@speed)` would call the atom's value. Write
-`#(deref speed)` instead. A `#()` cannot hold another `#()`.
-
-`partial` fills in the first arguments, and `comp` chains right to left:
-
-```clojure
-user=> (def half (partial * 0.5))
-#'user/half
-user=> (half 3)
+```lua
+> half = function(x) return x / 2 end
+> half(3)
 1.5
-user=> ((comp (partial * 2) inc) 3)   ; (* 2 (inc 3))
-8.0
 ```
 
-`constantly` makes a function that ignores its arguments and always gives the
-same value:
+That is how you pass behaviour to another function. `table.sort` takes one to
+choose the order, and [`task.start`](../robot/task.md) takes the function to
+run in the background:
 
-```clojure
-user=> (map (constantly 0) [1 2 3])
-(0.0 0.0 0.0)
+```lua
+> powers = {0.2, 0.8, 0.5}
+> table.sort(powers, function(a, b) return a > b end)
+> powers
+{0.8, 0.5, 0.2}
 ```
 
-All three are written in the same Lisp you type, in `Prelude`, so you can
-redefine them.
+## Closures
 
-`apply` spreads a collection as arguments:
+A function made inside another function remembers the local variables around
+it, even after the outer function has returned:
 
-```clojure
-user=> (apply + [1 2 3])
-6.0
+```lua
+function counter()
+  local n = 0
+  return function()
+    n = n + 1
+    return n
+  end
+end
 ```
 
-## Threading
-
-`->` inserts the value as the first argument of each step, which reads like a
-pipeline:
-
-```clojure
-user=> (-> 5 inc (* 2))
-12.0
+```lua
+> count = counter()
+> count()
+1
+> count()
+2
 ```
 
-That is `(* (inc 5) 2)`. `->>` inserts it last, which suits `map` and `reduce`:
+Each call to `counter` makes a new `n`, so two counters count separately.
 
-```clojure
-user=> (->> [1 2 3] (map inc) (reduce +))
-9.0
+## Methods
+
+A function kept in a table is called with a `.`. When it works on that table,
+write it with `:` instead. `robot:describe()` is short for
+`robot.describe(robot)`, and inside a function defined with `:`, the table is
+called `self`:
+
+```lua
+robot = {name = "Bolt", speed = 0.5}
+
+function robot:describe()
+  return self.name .. " at " .. self.speed
+end
+
+function robot:faster(step)
+  self.speed = self.speed + step
+end
 ```
 
-On the robot this turns a stick reading into a motor power in one readable
-expression (see [Gamepad](../robot/gamepad.md)):
-
-```clojure
-(-> (:left-stick-y (gamepad 1))
-    -                        ; FTC reports forward as a negative value
-    (deadband 0.05)          ; 0.0 near the centre
-    (* 0.6)                  ; slow mode
-    (clamp -1 1))
+```lua
+> robot:describe()
+Bolt at 0.5
+> robot:faster(0.25)
+> robot.speed
+0.75
 ```
 
-Each step is a plain call, so you can type any of them on its own to try it.
+Strings have methods too, such as `name:upper()`; see
+[Strings](strings.md#methods).
+
+## Robot helpers
+
+These helpers come with Second Moon:
+
+```lua
+> math.clamp(1.3, -1, 1)
+1
+> math.deadband(0.02, 0.05)
+0
+> math.lerp(0, 10, 0.5)
+5
+> math.wrap_degrees(350)
+-10
+```
+
+- `math.clamp(x, lo, hi)` keeps `x` between `lo` and `hi`, e.g. a power
+  between -1 and 1.
+- `math.deadband(x, width)` is `0` when `x` is close to zero, e.g. to ignore
+  a joystick that does not quite rest at the center.
+- `math.lerp(a, b, t)` is `a` when `t` is 0, `b` when `t` is 1, and in
+  between for other values.
+- `math.wrap_degrees(deg)` gives the same angle between -180 and 180, e.g. for
+  the error between a heading and a target. `math.wrap_radians(rad)` does the
+  same between -π and π.
+
+They are written in Lua, as you would write them yourself:
+
+```lua
+function math.clamp(x, lo, hi)
+  return math.max(lo, math.min(hi, x))
+end
+
+function math.deadband(x, width)
+  if math.abs(x) < width then return 0 end
+  return x
+end
+
+function math.lerp(a, b, t)
+  return a + t * (b - a)
+end
+
+function math.wrap_degrees(deg)
+  return (deg + 180) % 360 - 180
+end
+
+function math.wrap_radians(rad)
+  return (rad + math.pi) % (2 * math.pi) - math.pi
+end
+```
+
+So you can define one again from the REPL to change how it works.
+
+Together they turn a stick reading into a motor power in one function (see
+[Gamepad](../robot/gamepad.md)):
+
+```lua
+function stick_power(y)
+  y = -y                        -- the stick reads forward as negative
+  y = math.deadband(y, 0.05)    -- 0 near the center
+  return math.clamp(y * 0.6, -1, 1)  -- slow mode
+end
+```
+
+```lua
+> stick_power(-1)
+0.6
+> stick_power(0.03)
+0
+```

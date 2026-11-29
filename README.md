@@ -1,13 +1,13 @@
-# Second Loop
+# Second Moon
 
-**Second Loop** ([secondloop.io](https://secondloop.io)) is a live
+**Second Moon** ([secondmoon.dev](https://secondmoon.dev)) is a live
 coding environment for your
 [FTC robot](https://www.firstinspires.org/programs/ftc/), built for
 rapid iteration.
 
-After you [install](https://secondloop.io/setup) it, run it like any
+After you [install](https://secondmoon.dev/setup) it, run it like any
 other TeleOp program (INIT, then START). The robot then serves the
-[Notebook](https://secondloop.io/notebook/), and you can open it in a
+[Notebook](https://secondmoon.dev/notebook/), and you can open it in a
 web browser on your laptop, tablet, or phone.
 
 Type a command and press `Enter`. It runs on the robot right away. You
@@ -19,4 +19,4 @@ values of a motor, and much more.
 Change the code **live** and see the results at once, **without waiting**
 to rebuild, redeploy, and restart.
 
-See the [documentation](https://secondloop.io) for the full manual.
+See the [documentation](https://secondmoon.dev) for the full manual.

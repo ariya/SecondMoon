@@ -1,91 +1,67 @@
 # Function Reference
 
-Every name is a global; there are no namespaces. `Math/PI` and `str/join` are
-simply names with a slash in them.
+Every function Second Moon has, grouped by the page that explains it. The
+library functions work as in Lua 5.1; [Differences](differences.md) lists
+where they don't.
 
-## Special forms
+## Language
 
-These are evaluated by the interpreter and cannot be passed as values.
-
-| Form | Purpose | Page |
+| Area | Functions | Page |
 | --- | --- | --- |
-| `def` `defonce` | Create a global name; `defonce` only when it is new. | [Atom](../language/atom.md) |
-| `if` `if-not` | Two-way choice. | [Branching](../language/branching.md) |
-| `when` `when-not` | Run forms for one truthy or falsey test. | [Branching](../language/branching.md) |
-| `cond` | First truthy test wins. | [Branching](../language/branching.md) |
-| `case` | Match a value against constants. | [Branching](../language/branching.md) |
-| `do` | Several forms where one expression is expected. | [Branching](../language/branching.md) |
-| `let` | Local names, possibly destructured. | [Branching](../language/branching.md) |
-| `if-let` `when-let` | Bind and test in one step. | [Branching](../language/branching.md) |
-| `fn` `defn` | Make a function, named or unnamed. | [Functions](../language/functions.md) |
-| `and` `or` | Short-circuit logic. | [Branching](../language/branching.md) |
-| `->` `->>` | Thread a value through calls. | [Functions](../language/functions.md) |
-| `quote` | The form itself, not its value. | [Syntax](../language/basics.md) |
-| `loop` `recur` | A loop that does not grow the stack. | [Loop](../language/loops.md) |
-| `while` `dotimes` `doseq` | Repeat while a test holds, a fixed count, or per item. | [Loop](../language/loops.md) |
-| `future` | Run forms on another thread. | [Futures](../language/futures.md) |
-| `try` | `catch` and `finally`. | [Exceptions](../language/exceptions.md) |
-| `time` | Print how long an expression took. | [Time](../robot/time.md) |
-| `doc` | Print a function's arities and doc string. | [Functions](../language/functions.md#doc-strings) |
+| Basics | `print tostring tonumber type` | [Syntax](../language/basics.md) |
+| Tables | `pairs ipairs next table.insert table.remove table.concat table.sort table.unpack` | [Tables](../language/tables.md) |
+| Strings | `string.len string.sub string.upper string.lower string.rep string.reverse string.format string.find` | [Strings](../language/strings.md) |
+| Errors | `error assert pcall` | [Errors](../language/errors.md) |
+| Math | `math.abs math.floor math.ceil math.sqrt math.sin math.cos math.tan math.asin math.acos math.atan math.exp math.log math.pow math.fmod math.deg math.rad math.min math.max math.random math.randomseed math.pi math.huge` | |
+| Robot helpers | `math.clamp math.deadband math.lerp math.wrap_degrees math.wrap_radians` | [Functions](../language/functions.md#robot-helpers) |
 
-## Functions
+`math.atan(y, x)` takes an optional second value, and then gives the angle of
+the point `(x, y)`, as `atan2` does in other languages. `math.log(x, base)`
+takes an optional base. Angles are in radians; `math.deg` and `math.rad`
+convert.
 
-| Area | Functions |
-| --- | --- |
-| Arithmetic | `+ - * / inc dec mod rem quot abs min max` |
-| Comparison and logic | `= not= < > <= >= not zero? pos? neg? even? odd?` |
-| `java.lang.Math` | `Math/PI Math/E Math/abs Math/sin Math/cos Math/tan Math/asin Math/acos Math/atan Math/atan2 Math/hypot Math/sqrt Math/cbrt Math/pow Math/exp Math/log Math/log10 Math/floor Math/ceil Math/round Math/signum Math/min Math/max Math/toRadians Math/toDegrees` |
-| Robot helpers | `clamp deadband lerp wrap-degrees wrap-radians task/start task/stop task/running?` |
-| Types | `nil? some? true? false? boolean boolean? number? string? keyword keyword? symbol symbol? name fn? atom?` |
-| Building collections | `list vector hash-map hash-set vec set range` |
-| Collection types | `list? seq? vector? map? set? coll?` |
-| Reading collections | `count empty? seq first second last rest next nth get get-in contains? keys vals peek` |
-| Changing collections | `conj cons pop assoc assoc-in dissoc disj update update-in into merge` |
-| Sequences | `concat reverse sort map filter reduce apply some every?` |
-| Functions | `partial comp constantly` |
-| Strings | `str format subs pr-str parse-double str/join str/split str/replace str/trim str/upper-case str/lower-case str/blank? str/includes? str/starts-with? str/ends-with?` |
-| Atoms | `atom deref reset! swap!` |
-| Errors | `throw ex-info ex-message ex-data` |
-| Futures | `future-cancel future-done? future-cancelled? future?` |
-| Output | `println prn` |
-| Time | `time/elapsed time/sleep` |
-| Version | [`version`](repl.md#version) |
-| Robot hardware | `gamepad motor/set-power motor/power motor/set-velocity motor/velocity motor/set-pidf motor/pidf motor/set-direction motor/direction motor/set-zero-power-behavior motor/zero-power-behavior motor/set-run-mode motor/run-mode motor/set-target-position motor/target-position motor/current-position servo/set-position servo/position servo/set-direction servo/direction crservo/set-power crservo/power crservo/set-direction crservo/direction battery/voltage imu/init imu/reset-yaw imu/angles imu/yaw imu/pitch imu/roll pinpoint/init pinpoint/pose pinpoint/velocity pinpoint/reset pinpoint/status telemetry/add-line telemetry/clear` |
-| Publish | [`publish/setup`](../robot/publish.md) |
+## On the robot
 
-`future` is a special form and `deref` is an ordinary function; both appear in
-the row for the area where you will reach for them.
+| Area | Functions | Page |
+| --- | --- | --- |
+| Telemetry | `telemetry.add_line telemetry.clear` | [Telemetry](../robot/telemetry.md) |
+| Time | `time.elapsed time.sleep` | [Time](../robot/time.md) |
+| Tasks | `task.start task.stop task.running` | [Task](../robot/task.md) |
+| Gamepad | `gamepad` | [Gamepad](../robot/gamepad.md) |
+| Battery | `battery.voltage` | [Battery](../robot/battery.md) |
+| IMU | `imu.init imu.reset_yaw imu.angles imu.yaw imu.pitch imu.roll` | [IMU](../robot/imu.md) |
+| Motors | `motor.set_power motor.power motor.set_velocity motor.velocity motor.set_pidf motor.pidf motor.set_direction motor.direction motor.set_zero_power_behavior motor.zero_power_behavior motor.set_run_mode motor.run_mode motor.set_target_position motor.target_position motor.current_position` | [Motors](../robot/motors.md) |
+| Servos | `servo.set_position servo.position servo.set_direction servo.direction crservo.set_power crservo.power crservo.set_direction crservo.direction` | [Servos](../robot/servos.md) |
+| Pinpoint | `pinpoint.init pinpoint.pose pinpoint.velocity pinpoint.reset pinpoint.status` | [Pinpoint](../robot/pinpoint.md) |
+| Publish | `publish.setup` | [Publish](../robot/publish.md) |
+| Version | `version` | [REPL](repl.md#version) |
 
-## Robot helpers
+## Written in Lua
 
-`clamp`, `deadband`, `lerp`, `wrap-degrees`, `wrap-radians`, `partial`, `comp`,
-`constantly`, the `task/*` functions and `publish/setup` are written in
-the REPL language itself, in `src/clojure/Prelude.java`. They are ordinary
-definitions, so you can read them with `(doc name)` and redefine them from the
-REPL.
+The robot helpers and `publish.setup` are written in Lua itself, and loaded
+when the OpMode starts. They are ordinary functions, so you can define them
+again from the REPL; [Functions](../language/functions.md#robot-helpers) shows
+their code.
 
-```clojure
-user=> (clamp 1.3 -1 1)
-1.0
-user=> (deadband 0.02 0.05)
-0.0
-user=> (wrap-degrees 350)
--10.0
-user=> (lerp 0 10 0.5)
-5.0
+```lua
+> math.clamp(1.3, -1, 1)
+1
+> math.deadband(0.02, 0.05)
+0
+> math.wrap_degrees(350)
+-10
+> math.lerp(0, 10, 0.5)
+5
 ```
-
-`task/start` and `task/stop` are covered in
-[Task](../robot/task.md).
 
 ## Argument checks
 
-Functions check their argument count and types, and the error names the
-function, so a typo shows up as:
+Functions check their arguments, and the error names the function, so a
+mistake shows up as:
 
-```clojure
-user=> (+ 1 "x")
-Execution error: + expects numbers, got: "x"
-user=> (count)
-Execution error: Wrong number of args (0) passed to: count
+```lua
+> math.floor("x")
+stdin:1: bad argument #1 to 'math.floor' (number expected, got string)
+> motor.set_power("flywheel", "fast")
+stdin:1: motor.set_power expects a number, got: "fast"
 ```

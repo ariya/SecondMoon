@@ -4,7 +4,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.UnnormalizedAngleUnit;
 
-/** Stand-in for the FTC SDK class (SDK 10.3 and later); only what Second Loop uses. Tests override it. */
+/** Stand-in for the FTC SDK class (SDK 10.3 and later); only what Second Moon uses. Tests override it. */
 public class GoBildaPinpointDriver {
     public enum EncoderDirection {
         FORWARD, REVERSED

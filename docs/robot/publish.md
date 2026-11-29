@@ -1,15 +1,14 @@
 # Publish
 
-Second Loop can publish a continuous stream of values from the robot to
-subscribers on port 5599. A value can be anything: from the robot heading,
-motor velocity, or the result of any function. Each subscriber chooses which
+Second Moon can publish a continuous stream of values from the robot to
+subscribers on port 5599. A value can be anything: the robot heading, a motor
+velocity, or the result of any function. Each subscriber chooses which
 fields it receives and how many samples arrive each second.
 
 To publish the battery voltage as a field named `battery`, run this:
 
-```clojure
-user=> (publish/setup {:battery battery/voltage})
-nil
+```lua
+> publish.setup({battery = battery.voltage})
 ```
 
 A subscriber connects to port 5599 (the default, which [can be
@@ -18,7 +17,7 @@ changed](#setup)) and sends one command per line:
 | Command | Reply |
 | --- | --- |
 | `HELLO` or `FIELDS` | the published fields, e.g. `FIELDS battery,double,;elapsed,double,` |
-| `SUB elapsed,battery rate=10` | `OK`, then `DATA 1.9,12.84` lines, 10 a second |
+| `SUB elapsed,battery rate=10` | `OK`, then `DATA 8.408196632,12.57` lines, 10 a second |
 | `SUB ALL rate=10` | the same, for every field, sorted by name |
 | `SUB` | `OK`, then no more `DATA` lines (unsubscribe) |
 
@@ -42,75 +41,79 @@ FIELDS
 FIELDS battery,double,
 SUB battery rate=2
 OK
-DATA 12.94
-DATA 12.93
-DATA 12.93
-DATA 12.93
+DATA 12.57
+DATA 12.57
+DATA 12.57
+DATA 12.57
 SUB
 OK
 ```
 
 ## setup
 
-`(publish/setup fields)` publishes the fields on port 5599 and returns right
-away. Its argument is a map of field names to
-[functions](../language/functions.md) or [atoms](../language/atom.md).
+`publish.setup(fields)` publishes the fields on port 5599 and returns right
+away. Its argument is a table of field names to
+[functions](../language/functions.md).
 
 The following example publishes the battery voltage and the elapsed time:
 
-```clojure
-user=> (publish/setup {:battery battery/voltage :elapsed time/elapsed})
-nil
+```lua
+> publish.setup({battery = battery.voltage, elapsed = time.elapsed})
 ```
 
-Each function takes no arguments. `publish/setup` calls each function once to
+Each function takes no arguments. `publish.setup` calls each function once to
 check it. Nothing else runs until a subscriber subscribes. Then each subscriber
 gets its own loop in the background. The loop calls the functions and sends
 their values at the rate that subscriber asked for, up to 100 times a second.
 When no one is subscribed, nothing is sampled.
 
-An atom is read on every sample. Here `speed` is the atom from
-[Speed adjustment](../examples/speed-adjustment.md). If any notebook tab runs
-`(reset! speed 0.3)`, subscribers see the new value in the next sample. Write
-`speed`, not `@speed`. `@speed` is read only once, when `publish/setup` runs:
+Any function works, including your own. To publish a
+[global variable](../language/basics.md), such as `speed` from
+[Speed adjustment](../examples/speed-adjustment.md), wrap it in a function, so
+it is read on every sample. If any notebook tab runs `speed = 0.3`,
+subscribers see the new value in the next sample:
 
-```clojure
-user=> (publish/setup {:speed speed})
-nil
+```lua
+> publish.setup({speed = function() return speed end})
 ```
 
-Any function works, including your own. [`imu/yaw`](imu.md#yaw) gives the
-robot heading in radians. To publish it in degrees, wrap the conversion in
-`#(...)`, which is a short way to write a function with no arguments (see
-[Higher-order functions](../language/functions.md#higher-order-functions)):
+A number on its own does not work, because it would never change:
 
-```clojure
-user=> (publish/setup {:heading #(Math/toDegrees (imu/yaw))})
-nil
+```lua
+> publish.setup({speed = speed})
+stdin:1: publish.setup expects a function for speed, got: number
 ```
 
-A function name is looked up only once, when `publish/setup` runs. With
-`:x my-reading`, redefining `my-reading` has no effect until the next
-`publish/setup`. With `:x #(my-reading)`, the name is looked up on every
-sample.
+[`imu.yaw`](imu.md#yaw) gives the robot heading in radians. To publish it in
+degrees, wrap the conversion in a function in the same way. Call
+[`imu.init`](imu.md#init) first, since `publish.setup` reads the field once
+to check it:
+
+```lua
+> publish.setup({heading = function() return math.deg(imu.yaw()) end})
+```
+
+A function name is looked up only once, when `publish.setup` runs. With
+`x = my_reading`, redefining `my_reading` has no effect until the next
+`publish.setup`. With `x = function() return my_reading() end`, the name is
+looked up on every sample.
 
 To publish on another port, give the port first. The port is a whole number
 from 1 to 65535:
 
-```clojure
-user=> (publish/setup 6789 {:battery battery/voltage})
-nil
+```lua
+> publish.setup(6789, {battery = battery.voltage})
 ```
 
-Only one set of fields is published at a time. Calling `publish/setup` again
+Only one set of fields is published at a time. Calling `publish.setup` again
 replaces it, for example to add a field. On the same port, subscribers stay
 connected and keep receiving data. To see a new field, a subscriber must ask
 for the field list again. On a different port, the old port closes and its
 subscribers are disconnected, so they have to connect to the new port. If the
-new port is already in use, `publish/setup` fails and the old fields stay
+new port is already in use, `publish.setup` fails and the old fields stay
 published on the old port.
 
-An error stops publishing. If a field fails on the first call, `publish/setup`
-itself fails. If a field fails later, the notebook tab that ran `publish/setup`
-prints `Future failed.` and the error, the same way a
-[control loop](../control-loops.md) does.
+An error stops publishing. If a field fails on the first call, `publish.setup`
+itself fails. If a field fails later, the notebook tab that ran `publish.setup`
+prints `Task failed:` and the error, the same way a [task](task.md#when-a-task-fails)
+does.

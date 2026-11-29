@@ -5,33 +5,38 @@ is the data sent to the Driver Hub, where it appears as lines of text. It is the
 primary way to see what a program is doing, which makes it useful for logging
 and troubleshooting.
 
-## add-line
+## add_line
 
-`(telemetry/add-line ...)` shows a line below Second Loop's own status line.
-Like `println`, it takes any number of values and joins them with spaces:
+`telemetry.add_line(...)` shows a line below Second Moon's own status line.
+Like `print`, it takes any number of values, but it joins them with spaces:
 
-```clojure
-user=> (telemetry/add-line "Hello from the Driver Hub")
-nil
-user=> (telemetry/add-line "power" 0.54 "heading" 12.3)
-nil
+```lua
+> telemetry.add_line("Hello from the Driver Hub")
+> telemetry.add_line("power", 0.54, "heading", 12.3)
 ```
 
-Format the values with `format`, so a changing number does not make the line
-jitter:
+It returns nothing, so the REPL prints nothing. The Driver Hub shows:
 
-```clojure
-user=> (telemetry/add-line (format "heading %.1f" 12.34))
-nil
 ```
+Hello from the Driver Hub
+power 0.54 heading 12.3
+```
+
+Format the values with `string.format`, so a changing number does not make the
+line jitter:
+
+```lua
+> telemetry.add_line(string.format("heading %.1f", 12.34))
+```
+
+This shows `heading 12.3`.
 
 ## clear
 
-`(telemetry/clear)` removes every line that was added. The first time, it
-also removes the Second Loop status line at the top, so your program gets
+`telemetry.clear()` removes every line that was added. The first time, it
+also removes the Second Moon status line at the top, so your program gets
 the whole screen:
 
-```clojure
-user=> (telemetry/clear)
-nil
+```lua
+> telemetry.clear()
 ```

@@ -1,80 +1,129 @@
-# Loop
+# Loops
 
-`loop` and `recur` are the general way to repeat a body, and `dotimes`, `while`
-and `doseq` cover the cases you meet most. [Branching](branching.md) covers the
-tests a loop body uses.
+A loop runs its body again and again. `for` counts or goes through a
+[table](tables.md), `while` and `repeat` run until a test changes, and `break`
+leaves any loop early. [Branching](branching.md) covers the tests a loop uses.
 
-## dotimes
+## for with a counter
 
-`dotimes` runs a body a fixed number of times, counting from `0.0`:
+`for i = first, last do ... end` runs the body once for each number from
+`first` to `last`:
 
-```clojure
-user=> (dotimes [i 3] (println "tick" i))
-tick 0.0
-tick 1.0
-tick 2.0
-nil
+```lua
+> for i = 1, 3 do print("tick", i) end
+tick	1
+tick	2
+tick	3
 ```
 
-## loop and recur
+A third number is the step. It can be negative, or a fraction:
 
-`loop` names values and `recur` starts the next round with new ones. The call
-stack does not grow, so a loop can run for a whole match:
-
-```clojure
-(loop [i 0]
-  (when (< i 3)
-    (println "tick" i)
-    (time/sleep 1)
-    (recur (inc i))))
+```lua
+> for i = 10, 0, -5 do print(i) end
+10
+5
+0
+> for i = 0, 1, 0.25 do print(i) end
+0
+0.25
+0.5
+0.75
+1
 ```
 
-`recur` must be the last thing its `loop` or function does, because there is
-nothing left to return afterwards. Anything after it is a syntax error before
-the code runs:
+`i` is a local variable of the loop, so it is gone after the loop ends.
 
-```clojure
-user=> (loop [i 0] (when (< i 3) (recur (inc i)) (println "after")))
-Syntax error: Can only recur from tail position
+## for with a table
+
+`ipairs` goes through a list in order, giving the position and the value
+each time:
+
+```lua
+> for i, name in ipairs({"intake", "arm", "claw"}) do print(i, name) end
+1	intake
+2	arm
+3	claw
 ```
 
-`recur` also works directly in a function body, which is how a function loops:
+`pairs` goes through every key and value of a table. Keys come in the order
+they were added:
 
-```clojure
-user=> (defn count-down [n] (if (pos? n) (recur (dec n)) :done))
-#'user/count-down
-user=> (count-down 3)
-:done
+```lua
+> for key, value in pairs({speed = 0.5, name = "Bolt"}) do print(key, value) end
+speed	0.5
+name	Bolt
 ```
+
+Use `_` as the name of a value you don't need, as in
+`for _, name in ipairs(names) do`. See [Tables](tables.md#going-through-a-table).
 
 ## while
 
-`while` is the shorter form when the test is the only state. It re-evaluates the
-test each round, so a sensor reading is fresh:
+`while` checks its test before each round, and stops when it is false. It
+checks again every round, so a sensor reading is fresh:
 
-```clojure
-user=> (let [i (atom 0)] (while (< @i 3) (swap! i inc)) @i)
-3.0
+```lua
+function spin_up(target)
+  motor.set_power("flywheel", 1)
+  while motor.velocity("flywheel") < target do
+    time.sleep(0.02)
+  end
+  motor.set_power("flywheel", 0.7)
+end
 ```
 
-On the robot you would read a sensor instead:
-
-```clojure
-(while (> (distance) 10)
-  (drive 0.3))
+```lua
+> spin_up(1800)
+> motor.velocity("flywheel")
+1851
 ```
 
-## doseq
+`while true do ... end` runs until it is stopped. That is the usual shape of a
+control loop, which you start in the background with
+[`task.start`](../robot/task.md):
 
-`doseq` runs a body once for each item of a collection, and takes more than one
-binding to nest:
-
-```clojure
-user=> (doseq [m [1 2]] (println m))
-1.0
-2.0
-nil
+```lua
+function hold_speed()
+  while true do
+    motor.set_power("flywheel", speed)
+    time.sleep(0.05)
+  end
+end
 ```
 
-`doseq` takes no `:when`, `:while` or `:let` modifiers. Use `when` inside the
-body, or `filter` the collection first.
+## repeat
+
+`repeat ... until test` checks its test after each round, so the body runs at
+least once:
+
+```lua
+> n = 0
+> repeat n = n + 1 until n >= 3
+> n
+3
+```
+
+## break
+
+`break` leaves the loop at once:
+
+```lua
+> for i = 1, 10 do if i > 3 then break end print(i) end
+1
+2
+3
+```
+
+## Stopping a loop
+
+Every loop stops at once when you press STOP on the Driver Hub, and a loop in
+a [task](../robot/task.md) stops when you call `task.stop()`. You never need to
+add a test for that yourself.
+
+When a loop is stopped, motors keep the last power it gave them. STOP on the
+Driver Hub stops them too, but after `task.stop()` set them to zero yourself:
+
+```lua
+> motor.set_power("flywheel", 0)
+0
+```

@@ -1,4 +1,4 @@
-package secondloop;
+package secondmoon;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -9,21 +9,22 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 /**
- * (motor/set-power "left" 0.5), (motor/power "left"),
- * (motor/set-velocity "flywheel" 1200), (motor/velocity "flywheel"),
- * (motor/set-direction "left" :reverse), (motor/direction "left"),
- * (motor/set-run-mode "left" :stop-and-reset-encoder), (motor/run-mode "left"),
- * (motor/set-target-position "arm" 300), (motor/target-position "arm"),
- * (motor/current-position "arm"),
- * (motor/set-pidf "flywheel" {:p 10 :f 14}), (motor/pidf "flywheel"),
- * (motor/set-zero-power-behavior "left" :brake) and
- * (motor/zero-power-behavior "left"): DC
- * motors by their name in the robot configuration.
+ * motor.set_power("left", 0.5), motor.power("left"),
+ * motor.set_velocity("flywheel", 1200), motor.velocity("flywheel"),
+ * motor.set_direction("left", "reverse"), motor.direction("left"),
+ * motor.set_run_mode("left", "stop_and_reset_encoder"), motor.run_mode("left"),
+ * motor.set_target_position("arm", 300), motor.target_position("arm"),
+ * motor.current_position("arm"),
+ * motor.set_pidf("flywheel", {p = 10, f = 14}), motor.pidf("flywheel"),
+ * motor.set_zero_power_behavior("left", "brake") and
+ * motor.zero_power_behavior("left"): DC motors by their name in the robot
+ * configuration.
  * Unlike Telemetry, motor calls can come from any thread: the SDK already
  * serialises every command it sends to a hub.
  */
@@ -38,7 +39,7 @@ public final class MotorModule {
         // Motors given a target during this OpMode run, guarded by modes.
         final Set<String> targeted = new HashSet<String>();
 
-        Builtins.define(env, new Builtin("motor/set-power") {
+        Builtins.define(env, new Builtin("motor.set_power") {
             @Override
             public Object invoke(Interp interp, Object[] args) {
                 checkArity(args, 2, 2);
@@ -46,7 +47,7 @@ public final class MotorModule {
                 double power = Builtins.toNumber(args[1], name());
                 // Also rejects NaN, which must never reach a motor.
                 if (!(power >= -1 && power <= 1)) {
-                    throw new ScriptError(name() + " expects a power from -1.0 to 1.0, got: " + Printer.print(args[1]));
+                    throw new ScriptError(name() + " expects a power from -1 to 1, got: " + Printer.print(args[1]));
                 }
                 // Power is a fraction of battery voltage, as in the SDK
                 // examples. With RUN_USING_ENCODER and no encoder plugged in,
@@ -56,7 +57,7 @@ public final class MotorModule {
                 return power;
             }
         });
-        Builtins.define(env, new Builtin("motor/set-velocity") {
+        Builtins.define(env, new Builtin("motor.set_velocity") {
             @Override
             public Object invoke(Interp interp, Object[] args) {
                 checkArity(args, 2, 2);
@@ -72,19 +73,19 @@ public final class MotorModule {
                 return velocity;
             }
         });
-        Builtins.define(env, new Builtin("motor/set-pidf") {
+        Builtins.define(env, new Builtin("motor.set_pidf") {
             @Override
             public Object invoke(Interp interp, Object[] args) {
                 checkArity(args, 2, 2);
                 DcMotorEx motor = lookupEx(opMode, args[0], name());
                 if (!(args[1] instanceof Map)) {
-                    throw new ScriptError(name() + " expects a map such as {:p 10 :i 3 :d 0 :f 14}, got: "
+                    throw new ScriptError(name() + " expects a table such as {p = 10, i = 3, d = 0, f = 14}, got: "
                             + Printer.print(args[1]));
                 }
                 Map<?, ?> given = (Map<?, ?>) args[1];
                 for (Object key : given.keySet()) {
                     if (!PIDF.contains(key)) {
-                        throw new ScriptError(name() + " expects the keys :p :i :d :f, got: " + Printer.print(key));
+                        throw new ScriptError(name() + " expects the keys p, i, d and f, got: " + Printer.print(key));
                     }
                 }
                 double[] k = new double[4];
@@ -96,13 +97,13 @@ public final class MotorModule {
                         throw new ScriptError(name() + " expects coefficients of 0 or more, got: " + Printer.print(v));
                     }
                 }
-                // Only the velocity loop: motor/set-velocity is the one function that uses it.
+                // Only the velocity loop: motor.set_velocity is the one function that uses it.
                 motor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,
                         new PIDFCoefficients(k[0], k[1], k[2], k[3]));
                 return pidfMap(k[0], k[1], k[2], k[3]);
             }
         });
-        Builtins.define(env, new Builtin("motor/pidf") {
+        Builtins.define(env, new Builtin("motor.pidf") {
             @Override
             public Object invoke(Interp interp, Object[] args) {
                 checkArity(args, 1, 1);
@@ -111,42 +112,42 @@ public final class MotorModule {
                 return pidfMap(c.p, c.i, c.d, c.f);
             }
         });
-        Builtins.define(env, new Builtin("motor/velocity") {
+        Builtins.define(env, new Builtin("motor.velocity") {
             @Override
             public Object invoke(Interp interp, Object[] args) {
                 checkArity(args, 1, 1);
                 return lookupEx(opMode, args[0], name()).getVelocity();
             }
         });
-        Builtins.define(env, new Builtin("motor/power") {
+        Builtins.define(env, new Builtin("motor.power") {
             @Override
             public Object invoke(Interp interp, Object[] args) {
                 checkArity(args, 1, 1);
                 return lookup(opMode, args[0], name()).getPower();
             }
         });
-        Builtins.define(env, new Builtin("motor/set-run-mode") {
+        Builtins.define(env, new Builtin("motor.set_run_mode") {
             @Override
             public Object invoke(Interp interp, Object[] args) {
                 checkArity(args, 2, 2);
                 DcMotor motor = lookup(opMode, args[0], name());
                 DcMotor.RunMode mode = null;
                 for (DcMotor.RunMode m : DcMotor.RunMode.values()) {
-                    if (runModeKeyword(m).equals(args[1])) {
+                    if (runModeName(m).equals(Builtins.option(args[1]))) {
                         mode = m;
                     }
                 }
                 if (mode == null) {
-                    throw new ScriptError(name() + " expects :run-without-encoder, :run-using-encoder, "
-                            + ":run-to-position or :stop-and-reset-encoder, got: " + Printer.print(args[1]));
+                    throw new ScriptError(name() + " expects \"run_without_encoder\", \"run_using_encoder\", "
+                            + "\"run_to_position\" or \"stop_and_reset_encoder\", got: " + Printer.print(args[1]));
                 }
                 // Always sent, even when unchanged: resetting the encoder
                 // twice must reset it twice. The cache is kept in step so
-                // that motor/set-power and motor/set-velocity still switch.
+                // that motor.set_power and motor.set_velocity still switch.
                 synchronized (modes) {
                     // The SDK throws an exception that doesn't say what to do.
                     if (mode == DcMotor.RunMode.RUN_TO_POSITION && !targeted.contains(args[0])) {
-                        throw new ScriptError(name() + " needs a target first: call motor/set-target-position");
+                        throw new ScriptError(name() + " needs a target first: call motor.set_target_position");
                     }
                     modes.put((String) args[0], mode);
                     motor.setMode(mode);
@@ -154,14 +155,14 @@ public final class MotorModule {
                 return args[1];
             }
         });
-        Builtins.define(env, new Builtin("motor/run-mode") {
+        Builtins.define(env, new Builtin("motor.run_mode") {
             @Override
             public Object invoke(Interp interp, Object[] args) {
                 checkArity(args, 1, 1);
-                return runModeKeyword(lookup(opMode, args[0], name()).getMode());
+                return runModeName(lookup(opMode, args[0], name()).getMode());
             }
         });
-        Builtins.define(env, new Builtin("motor/set-target-position") {
+        Builtins.define(env, new Builtin("motor.set_target_position") {
             @Override
             public Object invoke(Interp interp, Object[] args) {
                 checkArity(args, 2, 2);
@@ -172,7 +173,7 @@ public final class MotorModule {
                     throw new ScriptError(name() + " expects a position in encoder ticks, got: "
                             + Printer.print(args[1]));
                 }
-                // Rounded, so that a computed target such as (* 1.5 537.7)
+                // Rounded, so that a computed target such as 1.5 * 537.7
                 // works; the result shows what was sent.
                 int ticks = (int) Math.round(position);
                 synchronized (modes) {
@@ -182,78 +183,77 @@ public final class MotorModule {
                 return (double) ticks;
             }
         });
-        Builtins.define(env, new Builtin("motor/target-position") {
+        Builtins.define(env, new Builtin("motor.target_position") {
             @Override
             public Object invoke(Interp interp, Object[] args) {
                 checkArity(args, 1, 1);
                 return (double) lookup(opMode, args[0], name()).getTargetPosition();
             }
         });
-        Builtins.define(env, new Builtin("motor/current-position") {
+        Builtins.define(env, new Builtin("motor.current_position") {
             @Override
             public Object invoke(Interp interp, Object[] args) {
                 checkArity(args, 1, 1);
                 return (double) lookup(opMode, args[0], name()).getCurrentPosition();
             }
         });
-        Builtins.define(env, new Builtin("motor/set-direction") {
+        Builtins.define(env, new Builtin("motor.set_direction") {
             @Override
             public Object invoke(Interp interp, Object[] args) {
                 checkArity(args, 2, 2);
                 DcMotor motor = lookup(opMode, args[0], name());
                 DcMotorSimple.Direction direction;
-                if (Keyword.of("forward").equals(args[1])) {
+                if ("forward".equals(Builtins.option(args[1]))) {
                     direction = DcMotorSimple.Direction.FORWARD;
-                } else if (Keyword.of("reverse").equals(args[1])) {
+                } else if ("reverse".equals(Builtins.option(args[1]))) {
                     direction = DcMotorSimple.Direction.REVERSE;
                 } else {
-                    throw new ScriptError(name() + " expects :forward or :reverse, got: " + Printer.print(args[1]));
+                    throw new ScriptError(name() + " expects \"forward\" or \"reverse\", got: " + Printer.print(args[1]));
                 }
                 motor.setDirection(direction);
                 return args[1];
             }
         });
-        Builtins.define(env, new Builtin("motor/direction") {
+        Builtins.define(env, new Builtin("motor.direction") {
             @Override
             public Object invoke(Interp interp, Object[] args) {
                 checkArity(args, 1, 1);
                 DcMotorSimple.Direction direction = lookup(opMode, args[0], name()).getDirection();
-                return Keyword.of(direction == DcMotorSimple.Direction.REVERSE ? "reverse" : "forward");
+                return direction == DcMotorSimple.Direction.REVERSE ? "reverse" : "forward";
             }
         });
-        Builtins.define(env, new Builtin("motor/set-zero-power-behavior") {
+        Builtins.define(env, new Builtin("motor.set_zero_power_behavior") {
             @Override
             public Object invoke(Interp interp, Object[] args) {
                 checkArity(args, 2, 2);
                 DcMotor motor = lookup(opMode, args[0], name());
                 DcMotor.ZeroPowerBehavior behavior;
-                if (Keyword.of("brake").equals(args[1])) {
+                if ("brake".equals(Builtins.option(args[1]))) {
                     behavior = DcMotor.ZeroPowerBehavior.BRAKE;
-                } else if (Keyword.of("float").equals(args[1])) {
+                } else if ("float".equals(Builtins.option(args[1]))) {
                     behavior = DcMotor.ZeroPowerBehavior.FLOAT;
                 } else {
-                    throw new ScriptError(name() + " expects :brake or :float, got: " + Printer.print(args[1]));
+                    throw new ScriptError(name() + " expects \"brake\" or \"float\", got: " + Printer.print(args[1]));
                 }
                 motor.setZeroPowerBehavior(behavior);
                 return args[1];
             }
         });
-        Builtins.define(env, new Builtin("motor/zero-power-behavior") {
+        Builtins.define(env, new Builtin("motor.zero_power_behavior") {
             @Override
             public Object invoke(Interp interp, Object[] args) {
                 checkArity(args, 1, 1);
-                // The SDK can also report UNKNOWN, which becomes :unknown.
+                // The SDK can also report UNKNOWN, which becomes "unknown".
                 DcMotor.ZeroPowerBehavior behavior = lookup(opMode, args[0], name()).getZeroPowerBehavior();
-                return Keyword.of(behavior.name().toLowerCase(java.util.Locale.ROOT));
+                return behavior.name().toLowerCase(java.util.Locale.ROOT);
             }
         });
     }
 
-    private static final List<Keyword> PIDF = Arrays.asList(
-            Keyword.of("p"), Keyword.of("i"), Keyword.of("d"), Keyword.of("f"));
+    private static final List<String> PIDF = Arrays.asList("p", "i", "d", "f");
 
-    private static FormMap pidfMap(double p, double i, double d, double f) {
-        FormMap m = new FormMap();
+    private static Map<String, Object> pidfMap(double p, double i, double d, double f) {
+        Map<String, Object> m = new LinkedHashMap<String, Object>();
         m.put(PIDF.get(0), p);
         m.put(PIDF.get(1), i);
         m.put(PIDF.get(2), d);
@@ -261,16 +261,16 @@ public final class MotorModule {
         return m;
     }
 
-    /** RUN_USING_ENCODER becomes :run-using-encoder. */
-    private static Keyword runModeKeyword(DcMotor.RunMode mode) {
-        return Keyword.of(mode.name().toLowerCase(java.util.Locale.ROOT).replace('_', '-'));
+    /** RUN_USING_ENCODER becomes "run_using_encoder". */
+    private static String runModeName(DcMotor.RunMode mode) {
+        return mode.name().toLowerCase(java.util.Locale.ROOT);
     }
 
     private static void switchMode(Map<String, DcMotor.RunMode> modes, String name, DcMotor motor, DcMotor.RunMode mode) {
         synchronized (modes) {
             DcMotor.RunMode current = modes.get(name);
             // On the way to a target, the power or velocity is the top speed,
-            // so stay there until motor/set-run-mode leaves it.
+            // so stay there until motor.set_run_mode leaves it.
             if (current != mode && current != DcMotor.RunMode.RUN_TO_POSITION) {
                 modes.put(name, mode);
                 motor.setMode(mode);

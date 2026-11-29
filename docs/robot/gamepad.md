@@ -3,67 +3,67 @@
 ![An Xbox-style controller with its controls labelled: triggers, bumpers, both sticks, the D-pad, the A, B, X and Y buttons, and back, guide and start.](gamepad.svg#only-light)
 ![An Xbox-style controller with its controls labelled: triggers, bumpers, both sticks, the D-pad, the A, B, X and Y buttons, and back, guide and start.](gamepad-dark.svg#only-dark)
 
-`(gamepad 1)` and `(gamepad 2)` each return a snapshot of the controller's
-current state as a map. The keys are the FTC SDK's `Gamepad` field names,
-written as kebab-case keywords:
+`gamepad(1)` and `gamepad(2)` each return a snapshot of the controller's
+current state as a table. The fields have the same names as in the FTC SDK's
+`Gamepad`:
 
-| Keys | Values |
+| Fields | Values |
 | --- | --- |
-| `:left-stick-x` `:left-stick-y` `:right-stick-x` `:right-stick-y` | -1.0 to 1.0 |
-| `:left-trigger` `:right-trigger` | 0.0 to 1.0 |
-| `:a` `:b` `:x` `:y` `:left-bumper` `:right-bumper` | `true` or `false` |
-| `:dpad-up` `:dpad-down` `:dpad-left` `:dpad-right` | `true` or `false` |
-| `:left-stick-button` `:right-stick-button` | `true` or `false` |
-| `:start` `:back` `:guide` | `true` or `false` |
+| `left_stick_x` `left_stick_y` `right_stick_x` `right_stick_y` | -1 to 1 |
+| `left_trigger` `right_trigger` | 0 to 1 |
+| `a` `b` `x` `y` `left_bumper` `right_bumper` | `true` or `false` |
+| `dpad_up` `dpad_down` `dpad_left` `dpad_right` | `true` or `false` |
+| `left_stick_button` `right_stick_button` | `true` or `false` |
+| `start` `back` `guide` | `true` or `false` |
 
-Look up a single key to read one control:
+Read one field to check one control:
 
-```clojure
-user=> (:a (gamepad 1))
-false
-user=> (:right-trigger (gamepad 1))
+```lua
+> gamepad(1).a
+true
+> gamepad(1).right_trigger
 0.8
 ```
 
-To read several controls at once, destructure the map:
+To read several controls from the same moment, keep the snapshot in a
+variable:
 
-```clojure
-user=> (let [{:keys [a b x y]} (gamepad 1)] [a b x y])
-[true false false true]
-```
-
-The same works for the sticks:
-
-```clojure
-user=> (let [{:keys [left-stick-x left-stick-y]} (gamepad 1)]
-         [left-stick-x left-stick-y])
-[0.0 -0.35]
+```lua
+> pad = gamepad(1)
+> pad.a, pad.b, pad.x, pad.y
+true	false	false	true
+> pad.left_stick_x, pad.left_stick_y
+0	-0.35
 ```
 
 The values are passed through exactly as the SDK reports them. As in FTC,
-pushing a stick forward gives a *negative* `:left-stick-y`, so negate it to get
-a forward motor power. See the threading example in
-[Functions](../language/functions.md#threading).
+pushing a stick forward gives a *negative* `left_stick_y`, so negate it to get
+a forward motor power:
+
+```lua
+> -gamepad(1).left_stick_y
+0.35
+```
 
 Because each call returns a snapshot, a loop that watches the controller must
 call `gamepad` again on every pass. This one shows A, B, X, Y, LT and RT on the
 Driver Hub as you press them:
 
-```clojure
-(defn show-gamepad []
-  (loop []
-    (let [pad (gamepad 1)]
-      (telemetry/clear)
-      (telemetry/add-line "A" (:a pad) "B" (:b pad) "X" (:x pad) "Y" (:y pad))
-      (telemetry/add-line (format "LT %.2f  RT %.2f"
-                                  (:left-trigger pad) (:right-trigger pad)))
-      (time/sleep 0.02)                  ; about 50 snapshots a second
-      (recur))))
+```lua
+function show_gamepad()
+  while true do
+    local pad = gamepad(1)
+    telemetry.clear()
+    telemetry.add_line("A", pad.a, "B", pad.b, "X", pad.x, "Y", pad.y)
+    telemetry.add_line(string.format("LT %.2f  RT %.2f", pad.left_trigger, pad.right_trigger))
+    time.sleep(0.02)   -- about 50 snapshots a second
+  end
+end
 ```
 
-Start it in the background with `(task/start show-gamepad)` and stop it with
-`(task/stop)`; see [Task](task.md). While it runs, the
-Driver Hub updates as you press buttons:
+Start it in the background with `task.start(show_gamepad)` and stop it with
+`task.stop()`; see [Task](task.md). While it runs, the Driver Hub updates as
+you press buttons:
 
 ```
 A true B false X false Y false

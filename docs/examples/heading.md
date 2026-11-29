@@ -7,14 +7,15 @@ in degrees, while you turn the robot by hand.
 ![Control Hub lying flat, REV logo up, USB ports towards the back](../robot/up-backward.jpg){ align=right }
 
 The IMU measures the hub, not the robot, so first tell it how the hub is
-mounted: which way the REV logo faces, then which way the USB ports face.
+mounted: `logo` is the way the REV logo faces, and `usb` the way the USB ports
+face.
 
-In the picture, the hub lies flat with the REV logo facing up (`:up`), and the
-USB ports face the back of the robot (`:backward`):
+In the picture, the hub lies flat with the REV logo facing up
+(`logo = "up"`), and the USB ports face the back of the robot
+(`usb = "backward"`):
 
-```clojure
-user=> (imu/init :up :backward)
-nil
+```lua
+> imu.init{logo = "up", usb = "backward"}
 ```
 
 If your hub is mounted differently, change the two values to match. The
@@ -22,24 +23,24 @@ If your hub is mounted differently, change the two values to match. The
 
 Point the robot the way headings should be measured from, and make that 0:
 
-```clojure
-user=> (imu/reset-yaw)
-nil
+```lua
+> imu.reset_yaw()
 ```
 
 Now show the heading on the telemetry:
 
-```clojure
-(defn show-heading []
-  (loop []
-    (let [degrees (Math/toDegrees (imu/yaw))]  ; radians to degrees
-      (telemetry/clear)
-      (telemetry/add-line (format "Heading %6.1f°" degrees)))
-    (time/sleep 0.1)
-    (recur)))
+```lua
+function show_heading()
+  while true do
+    local degrees = math.deg(imu.yaw())  -- radians to degrees
+    telemetry.clear()
+    telemetry.add_line(string.format("Heading %6.1f°", degrees))
+    time.sleep(0.1)
+  end
+end
 ```
 
-Paste it, then run `(show-heading)`. Turn the robot a quarter turn to the left
+Paste it, then run `show_heading()`. Turn the robot a quarter turn to the left
 by hand, and the Driver Hub shows something like:
 
 ```
