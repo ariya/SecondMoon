@@ -33,12 +33,15 @@ jobs:
           mkdir -p dist/SecondMoon
           cp build/SecondMoon.java dist/SecondMoon/
           (cd dist && zip -r SecondMoon.zip SecondMoon)
+          unzip -l dist/SecondMoon.zip SecondMoon/SecondMoon.java
       - uses: actions/upload-artifact@v7
         with:
           name: SecondMoon.java
           path: build/SecondMoon.java
+          archive: false
       - uses: actions/upload-artifact@v7
         with:
           name: SecondMoon.zip
           path: dist/SecondMoon.zip
+          archive: false
           if-no-files-found: error
