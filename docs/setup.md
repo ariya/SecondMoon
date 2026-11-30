@@ -11,12 +11,16 @@ type in the notebook runs on the robot right away, with no rebuilding.
 
 You need:
 
-- A robot with a REV Control Hub, and a Driver Hub.
-- A laptop with a web browser.
+- A machine with Internet access and a web browser.
+- A robot with a
+  [REV Control Hub](https://ftc-docs.firstinspires.org/en/latest/control_hard_compon/rc_components/hub/hub.html).
+- A [Driver Station](https://ftc-docs.firstinspires.org/en/latest/control_hard_compon/ds_components/).
 
-While the laptop still has a working Internet connection, download
-`SecondMoon.java` from the
-[Second Moon repository](https://github.com/ariya/SecondMoon).
+While your machine still has an Internet connection, download the
+[release package](https://github.com/Tawasaw/EclipseWebStation/releases) (a ZIP
+file) from the [Second Moon repository](https://github.com/ariya/SecondMoon)
+and extract it. It contains `SecondMoon.java`, along with a copy of this
+documentation for your reference.
 
 Then put `SecondMoon.java` on the robot using **one** of the two methods
 below. If you are not sure which one to pick, use OnBot Java, it needs only a
