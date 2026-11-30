@@ -60,7 +60,7 @@ extra_css = ["stylesheets/extra.css"]
 generator = false
 
 [project.theme]
-font = false
+font = { text = "Instrument Sans" }
 features = [
   "content.code.copy",
   "navigation.footer",
