@@ -1,0 +1,45 @@
+name: Release
+
+# Pushing a tag like v1.2.3 runs the tests, then publishes a GitHub release
+# with SecondMoon-v1.2.3.zip, holding SecondMoon-v1.2.3/SecondMoon.java.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.x'
+      - name: Amalgamate, test, and compile-check
+        run: ./build.sh
+      - name: Bundle the single file
+        run: |
+          NAME="SecondMoon-${GITHUB_REF_NAME}"
+          mkdir -p "dist/$NAME"
+          cp build/SecondMoon.java "dist/$NAME/"
+          (cd dist && zip -r "$NAME.zip" "$NAME")
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --title "Second Moon $GITHUB_REF_NAME" \
+            --notes "Download \`SecondMoon-$GITHUB_REF_NAME.zip\`, extract it, and upload \`SecondMoon-$GITHUB_REF_NAME/SecondMoon.java\` to the robot. See the [setup guide](https://secondmoon.dev/setup)." \
+            dist/*.zip
