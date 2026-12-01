@@ -43,7 +43,7 @@ On the Driver Hub, select the **Second Moon** TeleOp and press **INIT**, then
 **START**. The telemetry shows the address to connect to:
 
 ```
-Second Moon 1.1.22 at http://192.168.43.1:9002 (0 clients)
+Second Moon 1.1.30 at http://192.168.43.1:9002 (0 clients)
 ```
 
 With the laptop still on the robot's WiFi, open that address,
@@ -69,7 +69,7 @@ On the Driver Hub, select the **Second Moon** TeleOp and press **INIT**, then
 **START**. The telemetry shows the address to connect to:
 
 ```
-Second Moon 1.1.22 at http://192.168.43.1:9002 (0 clients)
+Second Moon 1.1.30 at http://192.168.43.1:9002 (0 clients)
 ```
 
 With the laptop still on the robot's WiFi, open that address,

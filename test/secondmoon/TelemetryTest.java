@@ -91,9 +91,9 @@ public final class TelemetryTest {
         t.module.setHeader("status");
         t.shows("", "no status once cleared");
         TelemetryTest fresh = new TelemetryTest();
-        fresh.module.setHeader("Second Moon 1.1.22 at http://192.168.43.1:9002 (0 clients)");
+        fresh.module.setHeader("Second Moon 1.1.30 at http://192.168.43.1:9002 (0 clients)");
         fresh.feed("", "telemetry.add_line(\"Hello\")");
-        fresh.shows("Second Moon 1.1.22 at http://192.168.43.1:9002 (0 clients)|Hello|", "the status line first");
+        fresh.shows("Second Moon 1.1.30 at http://192.168.43.1:9002 (0 clients)|Hello|", "the status line first");
         fresh.feed("", "telemetry.clear()");
         fresh.shows("", "clear removes the status line too");
         t.feed("", "for i = 0, 59 do telemetry.add_line(\"line \" .. i) end");

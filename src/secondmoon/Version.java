@@ -11,7 +11,7 @@ import java.util.Map;
 public final class Version {
     public static final int MAJOR = 1;
     public static final int MINOR = 1;
-    public static final int PATCH = 22;
+    public static final int PATCH = 30;
     public static final String COMMIT = "main";
 
     private Version() {
@@ -21,13 +21,13 @@ public final class Version {
         return MAJOR + "." + MINOR + "." + PATCH;
     }
 
-    /** The first line a client sees, such as "Second Moon version 1.1.22 (commit ab123)". */
+    /** The first line a client sees, such as "Second Moon version 1.1.30 (commit ab123)". */
     public static String greeting(String commit) {
         String line = "Second Moon version " + number();
         return "main".equals(commit) ? line : line + " (commit " + commit + ")";
     }
 
-    /** Short, for the Driver Hub's one status line, such as "Second Moon 1.1.22 (ab123)". */
+    /** Short, for the Driver Hub's one status line, such as "Second Moon 1.1.30 (ab123)". */
     public static String title(String commit) {
         String line = "Second Moon " + number();
         return "main".equals(commit) ? line : line + " (" + commit + ")";

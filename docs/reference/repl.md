@@ -91,7 +91,7 @@ upload a new `SecondMoon.java`:
 
 ```lua
 > version()
-{version = "1.1.22", major = 1, minor = 1, patch = 22, commit = "main"}
+{version = "1.1.30", major = 1, minor = 1, patch = 30, commit = "main"}
 ```
 
 `commit` is `"main"` for a development build.
@@ -107,7 +107,7 @@ Connect with the robot's address and port 9001, then type after the prompt:
 
 ```console
 $ nc 192.168.43.1 9001
-Second Moon version 1.1.22
+Second Moon version 1.1.30
 > 1 + 2
 3
 ```

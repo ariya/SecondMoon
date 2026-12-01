@@ -350,18 +350,18 @@ public final class LuaTest {
         t.check("future: cancelled\tfalse", "bg, task.running()");
 
         String[][] cases = {
-            {"Second Moon 1.1.22 at http://192.168.43.1:9002 (0 clients)", ReplServer.status("192.168.43.1", 9002, 0)},
-            {"Second Moon 1.1.22 at http://192.168.43.1:9002 (1 client)", ReplServer.status("192.168.43.1", 9002, 1)},
-            {"Second Moon 1.1.22 at http://192.168.49.1:9002 (2 clients)", ReplServer.status("192.168.49.1", 9002, 2)},
-            {"Second Moon 1.1.22 on port 9002 (0 clients)", ReplServer.status(null, 9002, 0)},
-            {"Second Moon 1.1.22", Version.title("main")},
-            {"Second Moon 1.1.22 (ab123)", Version.title("ab123")},
+            {"Second Moon 1.1.30 at http://192.168.43.1:9002 (0 clients)", ReplServer.status("192.168.43.1", 9002, 0)},
+            {"Second Moon 1.1.30 at http://192.168.43.1:9002 (1 client)", ReplServer.status("192.168.43.1", 9002, 1)},
+            {"Second Moon 1.1.30 at http://192.168.49.1:9002 (2 clients)", ReplServer.status("192.168.49.1", 9002, 2)},
+            {"Second Moon 1.1.30 on port 9002 (0 clients)", ReplServer.status(null, 9002, 0)},
+            {"Second Moon 1.1.30", Version.title("main")},
+            {"Second Moon 1.1.30 (ab123)", Version.title("ab123")},
             {"192.168.43.1", ReplServer.preferredAddress(java.util.Arrays.asList("10.0.0.5", "192.168.43.1"))},
             {"192.168.49.1", ReplServer.preferredAddress(java.util.Arrays.asList("172.17.0.1", "192.168.49.1"))},
             {"10.0.0.5", ReplServer.preferredAddress(java.util.Arrays.asList("10.0.0.5", "172.17.0.1"))},
             {"null", String.valueOf(ReplServer.preferredAddress(new java.util.ArrayList<String>()))},
-            {"Second Moon version 1.1.22", Version.greeting("main")},
-            {"Second Moon version 1.1.22 (commit ab123)", Version.greeting("ab123")},
+            {"Second Moon version 1.1.30", Version.greeting("main")},
+            {"Second Moon version 1.1.30 (commit ab123)", Version.greeting("ab123")},
         };
         for (String[] c : cases) {
             verify(c[0], c[1], "status");
