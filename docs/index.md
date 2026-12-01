@@ -19,10 +19,6 @@ the result at once. No more waiting through the
 [long cycle](https://ftc-docs.firstinspires.org/en/latest/programming_resources/)
 of build, deploy, and restart.
 
-Type a command in the box at the bottom of the page and press `Enter`.
-The command runs on the robot right away, and the result appears below
-it. Press `Up` and `Down` to bring back earlier commands.
-
 ![Notebook window](notebook.png){ .screenshot width="749" }
 
 The examples in this manual are written as a transcript. What you type
@@ -35,18 +31,12 @@ First, ask the robot for its [battery voltage](robot/battery.md):
 12.7
 ```
 
-The answer comes from the robot itself, in volts.
-
-Next, show a few messages in the [telemetry](robot/telemetry.md) on
-the Driver Hub:
+Next, show a few messages in the [telemetry](robot/telemetry.md).
 
 ```lua
 > telemetry.add_line("Hello from my computer")
 > telemetry.add_line("Battery", battery.voltage())
 ```
-
-These lines print nothing in the notebook: their result appears on the
-Driver Hub instead.
 
 From here, the examples build up step by step:
 [reading the robot heading](examples/heading.md),
