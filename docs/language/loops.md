@@ -64,17 +64,17 @@ checks again every round, so a sensor reading is fresh:
 
 ```lua
 function spin_up(target)
-  motor.set_power("flywheel", 1)
-  while motor.velocity("flywheel") < target do
+  motor.set_power("shooter", 1)
+  while motor.velocity("shooter") < target do
     time.sleep(0.02)
   end
-  motor.set_power("flywheel", 0.7)
+  motor.set_power("shooter", 0.7)
 end
 ```
 
 ```lua
 > spin_up(1800)
-> motor.velocity("flywheel")
+> motor.velocity("shooter")
 1851
 ```
 
@@ -85,7 +85,7 @@ control loop, which you start in the background with
 ```lua
 function hold_speed()
   while true do
-    motor.set_power("flywheel", speed)
+    motor.set_power("shooter", speed)
     time.sleep(0.05)
   end
 end
@@ -124,6 +124,6 @@ When a loop is stopped, motors keep the last power it gave them. STOP on the
 Driver Hub stops them too, but after `task.stop()` set them to zero yourself:
 
 ```lua
-> motor.set_power("flywheel", 0)
+> motor.set_power("shooter", 0)
 0
 ```

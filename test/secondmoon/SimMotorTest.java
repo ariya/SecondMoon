@@ -138,17 +138,17 @@ public final class SimMotorTest {
         MotorModule.install(globals, RobotSimulator.createOpMode(replClock));
         StringWriter out = new StringWriter();
         Repl repl = new Lua().newRepl(globals, new PrintWriter(out));
-        repl.feed("motor.set_velocity(\"flywheel\", 1500)");
+        repl.feed("motor.set_velocity(\"shooter\", 1500)");
         replClock.seconds(0.4);
         out.getBuffer().setLength(0);
-        repl.feed("motor.velocity(\"flywheel\")");
+        repl.feed("motor.velocity(\"shooter\")");
         // The battery starts at a random voltage, so check a range: past the
         // 63% of a fixed power, as the controller starts at full power.
         double spun = Double.parseDouble(out.toString().trim());
         check("true", spun > 1200 && spun < 1450, "the default gains spin up at full power at first: " + spun);
         out.getBuffer().setLength(0);
-        repl.feed("motor.power(\"Flywheel\")");
-        check("stdin:1: No motor named \"Flywheel\" in the robot configuration", out.toString().trim(),
+        repl.feed("motor.power(\"Shooter\")");
+        check("stdin:1: No motor named \"Shooter\" in the robot configuration", out.toString().trim(),
                 "names are case-sensitive");
 
         out.getBuffer().setLength(0);

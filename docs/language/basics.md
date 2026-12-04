@@ -191,7 +191,7 @@ speed = 0.3
 
 function spin()
   while true do
-    motor.set_power("flywheel", speed)
+    motor.set_power("shooter", speed)
     time.sleep(0.05)
   end
 end
@@ -200,17 +200,17 @@ end
 ```lua
 > task.start(spin)
 future: pending
-> motor.power("flywheel")
+> motor.power("shooter")
 0.3
 > speed = 0.6
-> motor.power("flywheel")
+> motor.power("shooter")
 0.6
 > task.stop()
 true
 ```
 
 After `task.stop()` the motor keeps its last power, so stop it with
-`motor.set_power("flywheel", 0)`. See [Task](../robot/task.md).
+`motor.set_power("shooter", 0)`. See [Task](../robot/task.md).
 
 A **local** variable only exists in its block: the function, loop or `if` it
 is in. Use `local` inside functions, so that their working values don't clash

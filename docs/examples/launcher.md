@@ -2,15 +2,15 @@
 
 If a [motor](../robot/motors.md) is connected, such as a flywheel that launches
 artifacts, you can control it from your laptop. Assuming the motor is named
-`flywheel` in the robot configuration, this sets its direction, spins it for
+`shooter` in the robot configuration, this sets its direction, spins it for
 three seconds, and then stops it:
 
 ```lua
-motor.set_direction("flywheel", "reverse")
-motor.set_zero_power_behavior("flywheel", "float") -- spin down gently
-motor.set_power("flywheel", 0.8)                   -- spin with 80% power
+motor.set_direction("shooter", "reverse")
+motor.set_zero_power_behavior("shooter", "float") -- spin down gently
+motor.set_power("shooter", 0.8)                   -- spin with 80% power
 time.sleep(3)                                      -- for 3 seconds
-motor.set_power("flywheel", 0)                     -- then stop
+motor.set_power("shooter", 0)                     -- then stop
 ```
 
 If the flywheel spins the wrong way, use `"forward"` instead of `"reverse"`.

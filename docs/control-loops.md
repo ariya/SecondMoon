@@ -99,7 +99,7 @@ trigger is pressed (see [Motors](robot/motors.md)):
 ```lua
 function spin()
   while true do
-    motor.set_power("flywheel", gamepad(1).right_trigger)
+    motor.set_power("shooter", gamepad(1).right_trigger)
     time.sleep(0.02)
   end
 end

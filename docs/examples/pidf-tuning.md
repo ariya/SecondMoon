@@ -21,9 +21,9 @@ measure the top speed, then work out the gains from it.
 Start with the [Launcher Motor](launcher.md) setup:
 
 ```lua
-> motor.set_direction("flywheel", "reverse")
+> motor.set_direction("shooter", "reverse")
 reverse
-> motor.set_zero_power_behavior("flywheel", "float")
+> motor.set_zero_power_behavior("shooter", "float")
 float
 ```
 
@@ -46,11 +46,11 @@ end
 ```
 
 If you stop it before the three seconds are up, the flywheel keeps spinning,
-so stop it with `motor.set_power("flywheel", 0)`. Pressing STOP on the Driver
+so stop it with `motor.set_power("shooter", 0)`. Pressing STOP on the Driver
 Hub stops it too.
 
 ```lua
-> top = max_velocity("flywheel")
+> top = max_velocity("shooter")
 > top
 2979
 ```
@@ -88,9 +88,9 @@ again spins the flywheel at full power for three seconds every time the
 program starts. The gains stay the same as long as the flywheel does:
 
 ```lua
-> motor.set_pidf("flywheel", {p = 1.1, i = 0.11, f = 10.999})
+> motor.set_pidf("shooter", {p = 1.1, i = 0.11, f = 10.999})
 {p = 1.1, i = 0.11, d = 0, f = 10.999}
-> motor.set_velocity("flywheel", 1450)
+> motor.set_velocity("shooter", 1450)
 1450
 ```
 

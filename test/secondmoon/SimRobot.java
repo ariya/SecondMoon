@@ -15,7 +15,7 @@ import com.qualcomm.robotcore.hardware.VoltageSensor;
  */
 final class SimRobot {
     /** Launches the game artifacts. */
-    static final String FLYWHEEL = "flywheel";
+    static final String SHOOTER = "shooter";
     /** Picks up the game artifacts. */
     static final String INTAKE = "intake";
     /** Moves the game artifacts to the flywheel. */
@@ -31,7 +31,7 @@ final class SimRobot {
     static final double STEP_SECONDS = 0.005;
 
     final SimBattery battery;
-    final SimMotor flywheel;
+    final SimMotor shooter;
     final SimMotor intake;
     final SimMotor transfer;
     final SimMotor[] motors = new SimMotor[4];
@@ -52,7 +52,7 @@ final class SimRobot {
                 return battery.volts();
             }
         };
-        flywheel = SimMotor.flywheel(terminals, clock, this);
+        shooter = SimMotor.flywheel(terminals, clock, this);
         intake = SimMotor.roller(terminals, clock, this);
         transfer = SimMotor.roller(terminals, clock, this);
         for (int i = 0; i < 4; i++) {
@@ -80,10 +80,10 @@ final class SimRobot {
             double fr = motors[1].step(dt) * WHEEL_CIRCUMFERENCE;
             double bl = -motors[2].step(dt) * WHEEL_CIRCUMFERENCE;
             double br = motors[3].step(dt) * WHEEL_CIRCUMFERENCE;
-            flywheel.step(dt);
+            shooter.step(dt);
             intake.step(dt);
             transfer.step(dt);
-            double amps = flywheel.amps() + intake.amps() + transfer.amps();
+            double amps = shooter.amps() + intake.amps() + transfer.amps();
             for (SimMotor motor : motors) {
                 amps += motor.amps();
             }

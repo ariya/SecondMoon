@@ -17,7 +17,7 @@ import java.util.Random;
  * It simulates telemetry, which it redraws on stdout every STATUS_MILLIS like
  * the OpMode does (see SimTelemetry), gamepads 1 and 2 (see SimGamepads), and
  * a robot (see SimRobot): a battery that the motors drain, a motor named
- * "flywheel", motors named "intake" and "transfer", a mecanum drivetrain, and an IMU and a Pinpoint that follow it.
+ * "shooter", motors named "intake" and "transfer", a mecanum drivetrain, and an IMU and a Pinpoint that follow it.
  *   java -cp build/classes secondmoon.RobotSimulator          serve the notebook on port 9002 (and open it in the browser) and nc on 9001, like the robot
  *   java -cp build/classes secondmoon.RobotSimulator --stdin  read from the terminal directly
  *
@@ -113,7 +113,7 @@ public final class RobotSimulator {
         final Map<String, Object> devices = new HashMap<String, Object>();
         devices.put(ImuModule.NAME, new SimImu(robot));
         devices.put(PinpointModule.NAME, new SimPinpoint(robot));
-        devices.put(SimRobot.FLYWHEEL, robot.flywheel);
+        devices.put(SimRobot.SHOOTER, robot.shooter);
         devices.put(SimRobot.INTAKE, robot.intake);
         devices.put(SimRobot.TRANSFER, robot.transfer);
         for (int i = 0; i < 4; i++) {

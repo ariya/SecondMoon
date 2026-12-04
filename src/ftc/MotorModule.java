@@ -16,12 +16,12 @@ import java.util.Set;
 
 /**
  * motor.set_power("left", 0.5), motor.power("left"),
- * motor.set_velocity("flywheel", 1200), motor.velocity("flywheel"),
+ * motor.set_velocity("shooter", 1200), motor.velocity("shooter"),
  * motor.set_direction("left", "reverse"), motor.direction("left"),
  * motor.set_run_mode("left", "stop_and_reset_encoder"), motor.run_mode("left"),
  * motor.set_target_position("arm", 300), motor.target_position("arm"),
  * motor.current_position("arm"),
- * motor.set_pidf("flywheel", {p = 10, f = 14}), motor.pidf("flywheel"),
+ * motor.set_pidf("shooter", {p = 10, f = 14}), motor.pidf("shooter"),
  * motor.set_zero_power_behavior("left", "brake") and
  * motor.zero_power_behavior("left"): DC motors by their name in the robot
  * configuration.

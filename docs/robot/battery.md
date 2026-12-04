@@ -39,7 +39,7 @@ end
 ```lua
 > compensated(0.6)
 0.55857253685027
-> motor.set_power("flywheel", compensated(0.6))
+> motor.set_power("shooter", compensated(0.6))
 0.55857253685027
 ```
 

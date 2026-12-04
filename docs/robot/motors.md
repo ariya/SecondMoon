@@ -1,7 +1,7 @@
 # Motors
 
 A DC motor is named by the string it has in the robot configuration on the
-Driver Hub, such as `"front_left_drive"` or `"flywheel"`. There is nothing to
+Driver Hub, such as `"front_left_drive"` or `"shooter"`. There is nothing to
 look up first: every `motor` function takes that name.
 
 This program spins the flywheel as hard as the right trigger on gamepad 1 is
@@ -10,7 +10,7 @@ pressed:
 ```lua
 function spin()
   while true do
-    motor.set_power("flywheel", gamepad(1).right_trigger)
+    motor.set_power("shooter", gamepad(1).right_trigger)
     time.sleep(0.02)
   end
 end
@@ -20,7 +20,7 @@ task.start(spin)
 
 The trigger reads from 0 when released to 1 when fully pressed, which is
 exactly the range of a motor power. Stop it with `task.stop()` (see
-[Task](task.md)), then `motor.set_power("flywheel", 0)`, because a stopped task
+[Task](task.md)), then `motor.set_power("shooter", 0)`, because a stopped task
 leaves the motor at its last power. Pressing STOP on the Driver Hub stops
 every motor.
 
@@ -81,7 +81,7 @@ power is 0, and returns it. `b` is one of:
 ```lua
 > motor.set_zero_power_behavior("front_left_drive", "brake")
 brake
-> motor.set_zero_power_behavior("flywheel", "float")
+> motor.set_zero_power_behavior("shooter", "float")
 float
 ```
 
@@ -95,7 +95,7 @@ It changes nothing while the motor has power.
 `"run_to_position"`.
 
 ```lua
-> motor.run_mode("flywheel")
+> motor.run_mode("shooter")
 run_without_encoder
 ```
 
@@ -106,11 +106,11 @@ For example, switch the flywheel to `"run_using_encoder"`, spin it, and read
 its speed:
 
 ```lua
-> motor.set_run_mode("flywheel", "run_using_encoder")
+> motor.set_run_mode("shooter", "run_using_encoder")
 run_using_encoder
-> motor.set_power("flywheel", 0.5)
+> motor.set_power("shooter", 0.5)
 0.5
-> motor.velocity("flywheel")
+> motor.velocity("shooter")
 1455
 ```
 
@@ -130,7 +130,7 @@ values:
 counted from the last reset:
 
 ```lua
-> motor.current_position("flywheel")
+> motor.current_position("shooter")
 2359
 ```
 
@@ -138,11 +138,11 @@ To count from zero again, reset the encoder, then switch back to a mode that
 runs the motor:
 
 ```lua
-> motor.set_run_mode("flywheel", "stop_and_reset_encoder")
+> motor.set_run_mode("shooter", "stop_and_reset_encoder")
 stop_and_reset_encoder
-> motor.current_position("flywheel")
+> motor.current_position("shooter")
 0
-> motor.set_run_mode("flywheel", "run_using_encoder")
+> motor.set_run_mode("shooter", "run_using_encoder")
 run_using_encoder
 ```
 
@@ -152,7 +152,7 @@ run_using_encoder
 motor was last asked to go to:
 
 ```lua
-> motor.target_position("flywheel")
+> motor.target_position("shooter")
 0
 ```
 
@@ -163,9 +163,9 @@ ticks, and returns it. Ticks are whole numbers, so `t` is rounded, and the
 result shows what was sent:
 
 ```lua
-> motor.set_target_position("flywheel", 300)
+> motor.set_target_position("shooter", 300)
 300
-> motor.set_target_position("flywheel", 1.5 * 537.7)
+> motor.set_target_position("shooter", 1.5 * 537.7)
 807
 ```
 
@@ -175,13 +175,13 @@ hub slows the motor down as it gets close. This is how an arm or a lift moves
 to a set height. Here the flywheel turns to 300 ticks at 30% power:
 
 ```lua
-> motor.set_target_position("flywheel", 300)
+> motor.set_target_position("shooter", 300)
 300
-> motor.set_run_mode("flywheel", "run_to_position")
+> motor.set_run_mode("shooter", "run_to_position")
 run_to_position
-> motor.set_power("flywheel", 0.3)
+> motor.set_power("shooter", 0.3)
 0.3
-> motor.current_position("flywheel")
+> motor.current_position("shooter")
 292
 ```
 
@@ -191,7 +191,7 @@ The motor keeps holding the target, so move it again by giving it a new one. A
 `"run_to_position"` without a target is an error:
 
 ```lua
-> motor.set_run_mode("flywheel", "run_to_position")
+> motor.set_run_mode("shooter", "run_to_position")
 stdin:1: motor.set_run_mode needs a target first: call motor.set_target_position
 ```
 
@@ -207,7 +207,7 @@ stdin:1: motor.set_run_mode needs a target first: call motor.set_target_position
 `motor.power(name)` is the power the motor was last given:
 
 ```lua
-> motor.power("flywheel")
+> motor.power("shooter")
 0.1
 ```
 
@@ -217,9 +217,9 @@ stdin:1: motor.set_run_mode needs a target first: call motor.set_target_position
 returns it, so you can see what was sent to the motor. 0 stops it.
 
 ```lua
-> motor.set_power("flywheel", 0.1)
+> motor.set_power("shooter", 0.1)
 0.1
-> motor.set_power("flywheel", 0)
+> motor.set_power("shooter", 0)
 0
 ```
 
@@ -228,12 +228,12 @@ motor the other way. A power outside -1 to 1 is an error instead of being
 silently clipped, so a mistake in a formula shows up at once:
 
 ```lua
-> motor.set_power("flywheel", 1.5)
+> motor.set_power("shooter", 1.5)
 stdin:1: motor.set_power expects a power from -1 to 1, got: 1.5
 ```
 
 To limit a computed power on purpose, use `math.clamp`, for example
-`motor.set_power("flywheel", math.clamp(p, 0, 0.2))`.
+`motor.set_power("shooter", math.clamp(p, 0, 0.2))`.
 
 `motor.set_power` switches the motor to `"run_without_encoder"`, so the power
 means the same thing whether or not an encoder is plugged in. A motor in
@@ -246,7 +246,7 @@ the [target](#set_target_position).
 second:
 
 ```lua
-> motor.velocity("flywheel")
+> motor.velocity("shooter")
 1192
 ```
 
@@ -259,11 +259,11 @@ per second, and returns it. A flywheel should spin at the same speed no matter
 how charged the battery is, and with an encoder plugged in, this does that:
 
 ```lua
-> motor.set_velocity("flywheel", 1200)
+> motor.set_velocity("shooter", 1200)
 1200
-> motor.velocity("flywheel")
+> motor.velocity("shooter")
 1192
-> motor.set_velocity("flywheel", 0)
+> motor.set_velocity("shooter", 0)
 0
 ```
 
@@ -287,7 +287,7 @@ motor in `"run_to_position"` stays there, as with `motor.set_power`.
 [`motor.set_velocity`](#set_velocity):
 
 ```lua
-> motor.pidf("flywheel")
+> motor.pidf("shooter")
 {p = 10, i = 3, d = 0, f = 0}
 ```
 
@@ -299,7 +299,7 @@ The numbers shown are typical defaults; yours depend on the motor.
 gain that is left out becomes 0:
 
 ```lua
-> motor.set_pidf("flywheel", {p = 20, f = 14})
+> motor.set_pidf("shooter", {p = 20, f = 14})
 {p = 20, i = 0, d = 0, f = 14}
 ```
 
@@ -311,8 +311,8 @@ them for a flywheel.
 Keep the gains you start with, so you can go back to them:
 
 ```lua
-> original = motor.pidf("flywheel")
-> motor.set_pidf("flywheel", original)
+> original = motor.pidf("shooter")
+> motor.set_pidf("shooter", original)
 {p = 10, i = 3, d = 0, f = 0}
 ```
 

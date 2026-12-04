@@ -47,7 +47,7 @@ that was never defined. The message names the variable or field:
 ```lua
 > foo()
 stdin:1: attempt to call a nil value (global 'foo')
-> motor.set_powr("flywheel", 0.5)
+> motor.set_powr("shooter", 0.5)
 stdin:1: attempt to call a nil value (field 'set_powr')
 ```
 
@@ -78,9 +78,9 @@ stdin:1: bad argument #1 to 'math.floor' (number expected, got string)
 function and says what it expects:
 
 ```lua
-> motor.set_power("flywheel", 1.5)
+> motor.set_power("shooter", 1.5)
 stdin:1: motor.set_power expects a power from -1 to 1, got: 1.5
-> motor.set_power("flywheel")
+> motor.set_power("shooter")
 stdin:1: motor.set_power expects 2 arguments, got 1
 > motor.set_power("arm", 0.5)
 stdin:1: No motor named "arm" in the robot configuration
@@ -166,7 +166,7 @@ wrote.
 Wrap a function around code to try it with `pcall`:
 
 ```lua
-> ok = pcall(function() motor.set_power("flywheel", 2) end)
+> ok = pcall(function() motor.set_power("shooter", 2) end)
 > ok
 false
 ```
@@ -205,7 +205,7 @@ to anything you typed. Instead, the notebook tab that started it prints
 function broken()
   time.sleep(0.1)
   local power = nil
-  motor.set_power("flywheel", power * 2)
+  motor.set_power("shooter", power * 2)
 end
 ```
 

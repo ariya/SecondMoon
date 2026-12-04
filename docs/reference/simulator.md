@@ -33,14 +33,14 @@ seconds later the voltage is back:
 ```lua
 > battery.voltage()
 12.55
-> motor.set_power("flywheel", 1)
+> motor.set_power("shooter", 1)
 1
 > battery.voltage()
 11.4
 > time.sleep(2)
 > battery.voltage()
 12.42
-> motor.set_power("flywheel", 0)
+> motor.set_power("shooter", 0)
 0
 > time.sleep(2)
 > battery.voltage()
@@ -51,7 +51,7 @@ Starting all four drive motors at full power dips it to about 10 V. A
 two-and-a-half-minute match of driving and launching uses about 7% of the
 charge, and the voltage at rest falls by about a tenth of a volt.
 
-The `"flywheel"` motor launches the game artifacts. It is a goBILDA
+The `"shooter"` motor launches the game artifacts. It is a goBILDA
 [5203 Series 6000 RPM motor](https://www.gobilda.com/5203-series-yellow-jacket-motor-1-1-ratio-24mm-length-8mm-rex-shaft-6000-rpm-3-3-5v-encoder/)
 with a 28-tick encoder, so at full power it turns at
 about 2800 ticks per second, scaled by the battery voltage. Its speed follows a
@@ -68,13 +68,13 @@ speed faster than a fixed power would, read after about 0.4 s and again after
 2 s:
 
 ```lua
-> motor.set_velocity("flywheel", 2000)
+> motor.set_velocity("shooter", 2000)
 2000
 > time.sleep(0.4)
-> motor.velocity("flywheel")
+> motor.velocity("shooter")
 1575
 > time.sleep(1.6)
-> motor.velocity("flywheel")
+> motor.velocity("shooter")
 1986
 ```
 

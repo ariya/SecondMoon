@@ -62,6 +62,6 @@ mistake shows up as:
 ```lua
 > math.floor("x")
 stdin:1: bad argument #1 to 'math.floor' (number expected, got string)
-> motor.set_power("flywheel", "fast")
+> motor.set_power("shooter", "fast")
 stdin:1: motor.set_power expects a number, got: "fast"
 ```

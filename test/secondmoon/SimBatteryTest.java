@@ -70,8 +70,8 @@ public final class SimBatteryTest {
         clock.seconds(2);
         t.check("12.8", "battery.voltage()"); // at rest again, a little emptier
 
-        robot.flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        robot.flywheel.setVelocity(2000);
+        robot.shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        robot.shooter.setVelocity(2000);
         clock.seconds(0.01);
         t.check("12.11", "battery.voltage()"); // the Flywheel spinning up
         clock.seconds(3);
@@ -88,7 +88,7 @@ public final class SimBatteryTest {
         for (SimMotor m : robot.motors) {
             m.setPower(0);
         }
-        robot.flywheel.setVelocity(0);
+        robot.shooter.setVelocity(0);
         clock.seconds(5);
         t.check("12.69", "battery.voltage()");
         check("7", String.valueOf(Math.round((before - battery.charge()) * 100)), "percent of the charge a match uses");

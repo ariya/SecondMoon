@@ -79,7 +79,7 @@ more than half way:
 ```lua
 function spin()
   while true do
-    motor.set_power("flywheel", gamepad(1).right_trigger * 2)
+    motor.set_power("shooter", gamepad(1).right_trigger * 2)
     time.sleep(0.02)
   end
 end
