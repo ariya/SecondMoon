@@ -38,7 +38,13 @@ jobs:
           # search. See https://zensical.org/docs/setup/offline/.
           sed -i -e 's/^font = .*/font = false/' -e '/"navigation\.instant",/d' zensical.toml
           printf '\n[project.plugins.offline]\n' >> zensical.toml
+          # Offline search needs the iframe-worker shim. Ship a local copy,
+          # otherwise the plugin loads it from unpkg.com.
+          mkdir -p docs/javascripts
+          cp tools/iframe-worker-shim.js docs/javascripts/
+          sed -i '/^\[project\.extra\]/a polyfills = ["javascripts/iframe-worker-shim.js"]' zensical.toml
           uv run zensical build --clean
+          ! grep -rl 'unpkg\.com/iframe-worker' site --include=*.html
       - name: Bundle the single file and docs
         run: |
           NAME="SecondMoon-${GITHUB_REF_NAME}"
