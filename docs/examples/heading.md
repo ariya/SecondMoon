@@ -40,8 +40,13 @@ function show_heading()
 end
 ```
 
-Paste it, then run `show_heading()`. Turn the robot a quarter turn to the left
-by hand, and the Driver Hub shows something like:
+Paste it, then run `show_heading()`.
+
+![Left: top view of a robot, with dashed lines for 0° straight ahead and 90° to the left. It is turned by hand a quarter turn to the left, counter-clockwise, from 0° to 90°. Right: the telemetry on the Driver Hub, where the heading counts up from 0.0° to 89.7° as the robot turns.](heading.svg#only-light)
+![Left: top view of a robot, with dashed lines for 0° straight ahead and 90° to the left. It is turned by hand a quarter turn to the left, counter-clockwise, from 0° to 90°. Right: the telemetry on the Driver Hub, where the heading counts up from 0.0° to 89.7° as the robot turns.](heading-dark.svg#only-dark)
+
+Turn the robot a quarter turn to the left by hand, and the Driver Hub shows
+something like:
 
 ```
 Heading   89.7°
