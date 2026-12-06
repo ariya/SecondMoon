@@ -2,15 +2,27 @@
   <rect width="720" height="420" rx="6" fill="#ffffff"/>
   <text x="180" y="34" text-anchor="middle" font-weight="bold" fill="#24292f">Left stick: drive forward</text>
   <rect x="40" y="50" width="280" height="230" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
-  <g transform="translate(180,175) rotate(0) scale(1.4)">
+  <line x1="180" y1="200" x2="180" y2="145" stroke="#6e7781" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round" opacity="0.6"><animate attributeName="x2" dur="7s" repeatCount="indefinite" keyTimes="0;0.0285714;0.4;1" values="180;180;180;180"/><animate attributeName="y2" dur="7s" repeatCount="indefinite" keyTimes="0;0.0285714;0.4;1" values="200;200;145;145"/></line>
+  <g transform="translate(180,200) scale(1.4)" opacity="0.3">
     <rect x="-34" y="10" width="10" height="20" rx="2" fill="#0969da"/>
     <rect x="24" y="10" width="10" height="20" rx="2" fill="#0969da"/>
     <rect x="-24" y="-32" width="48" height="64" rx="4" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
     <path d="M -12 -18 L 0 -28 L 12 -18 Z" fill="#57606a"/>
-    <line x1="-44.0" y1="34.0" x2="-44.0" y2="10.8" stroke="#0969da" stroke-width="2.2"/><path d="M 0 0 l -8.4 -4.5 v 9.0 z" transform="translate(-44.0,6.0) rotate(-90.0)" fill="#0969da"/>
-    <line x1="44.0" y1="34.0" x2="44.0" y2="10.8" stroke="#0969da" stroke-width="2.2"/><path d="M 0 0 l -8.4 -4.5 v 9.0 z" transform="translate(44.0,6.0) rotate(-90.0)" fill="#0969da"/>
   </g>
-  <line x1="180.0" y1="115.0" x2="180.0" y2="74.2" stroke="#cf222e" stroke-width="3.5"/><path d="M 0 0 l -12.6 -6.8 v 13.5 z" transform="translate(180.0,67.0) rotate(-90.0)" fill="#cf222e"/>
+  <g transform="translate(180,200)">
+    <animateTransform attributeName="transform" type="translate" dur="7s" repeatCount="indefinite" keyTimes="0;0.0285714;0.4;1" values="180 200;180 200;180 145;180 145"/>
+    <g transform="scale(1.4)">
+    <rect x="-34" y="10" width="10" height="20" rx="2" fill="#0969da"/>
+    <rect x="24" y="10" width="10" height="20" rx="2" fill="#0969da"/>
+    <rect x="-24" y="-32" width="48" height="64" rx="4" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+    <path d="M -12 -18 L 0 -28 L 12 -18 Z" fill="#57606a"/>
+    </g>
+    <g>
+      <animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.0285714;0.4;0.428571;1" values="0;1;1;0;0"/>
+      <g transform="scale(1.4)"><line x1="-44.0" y1="34.0" x2="-44.0" y2="10.8" stroke="#0969da" stroke-width="2.2"/><path d="M 0 0 l -8.4 -4.5 v 9.0 z" transform="translate(-44.0,6.0) rotate(-90.0)" fill="#0969da"/><line x1="44.0" y1="34.0" x2="44.0" y2="10.8" stroke="#0969da" stroke-width="2.2"/><path d="M 0 0 l -8.4 -4.5 v 9.0 z" transform="translate(44.0,6.0) rotate(-90.0)" fill="#0969da"/></g>
+      <line x1="0" y1="-52" x2="0" y2="-72" stroke="#cf222e" stroke-width="3.5"/><path d="M 0 0 l -12.6 -6.8 v 13.5 z" transform="translate(0,-84) rotate(-90)" fill="#cf222e"/>
+    </g>
+  </g>
   <g opacity="0.55" transform="translate(52.0,268.8) scale(0.4)">
 <!-- Triggers and bumpers -->
     <rect x="190" y="68" width="52" height="22" rx="10" fill="#d0d7de" stroke="#6e7781" stroke-width="1.5"/>
@@ -43,22 +55,41 @@
     </g>
   </g>
   <circle cx="138.0" cy="334.8" r="13.6" fill="none" stroke="#0969da" stroke-width="1.5"/>
-  <circle cx="138.0" cy="330.8" r="9.6" fill="#0969da"/>
-  <line x1="112.0" y1="342.8" x2="112.0" y2="322.8" stroke="#0969da" stroke-width="2.5"/>
-  <path d="M 112.0 314.8 l -6 10 h 12 z" fill="#0969da"/>
+  <circle cx="138.0" cy="330.8" r="9.6" fill="#0969da"><animate attributeName="cy" dur="7s" repeatCount="indefinite" keyTimes="0;0.0285714;0.4;0.428571;1" values="334.8;330.8;330.8;334.8;334.8"/></circle>
+  <g>
+    <animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.0285714;0.4;0.428571;1" values="0;1;1;0;0"/>
+    <line x1="112.0" y1="342.8" x2="112.0" y2="322.8" stroke="#0969da" stroke-width="2.5"/>
+    <path d="M 112.0 314.8 l -6 10 h 12 z" fill="#0969da"/>
+  </g>
 
   <text x="540" y="34" text-anchor="middle" font-weight="bold" fill="#24292f">Right stick: turn right</text>
   <rect x="400" y="50" width="280" height="230" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
-  <g transform="translate(540,175) rotate(20 0 28) scale(1.4)">
+  <g transform="translate(540,175) scale(1.4)" opacity="0.3">
     <rect x="-34" y="10" width="10" height="20" rx="2" fill="#0969da"/>
     <rect x="24" y="10" width="10" height="20" rx="2" fill="#0969da"/>
     <rect x="-24" y="-32" width="48" height="64" rx="4" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
     <path d="M -12 -18 L 0 -28 L 12 -18 Z" fill="#57606a"/>
-    <line x1="-44.0" y1="34.0" x2="-44.0" y2="10.8" stroke="#0969da" stroke-width="2.2"/><path d="M 0 0 l -8.4 -4.5 v 9.0 z" transform="translate(-44.0,6.0) rotate(-90.0)" fill="#0969da"/>
-    <line x1="44.0" y1="6.0" x2="44.0" y2="29.2" stroke="#0969da" stroke-width="2.2"/><path d="M 0 0 l -8.4 -4.5 v 9.0 z" transform="translate(44.0,34.0) rotate(90.0)" fill="#0969da"/>
   </g>
-  <path d="M 465.5 132.0 A 86 86 0 0 1 532.5 89.3" fill="none" stroke="#cf222e" stroke-width="3.5"/>
-  <path d="M 0 0 l -13 -7 v 14 z" transform="translate(535.5,89.3) rotate(1.0)" fill="#cf222e"/>
+  <g transform="translate(540,175)">
+  <g>
+    <animateTransform attributeName="transform" type="rotate" dur="7s" repeatCount="indefinite" keyTimes="0;0.457143;0.828571;1" values="0 0 28;0 0 28;90 0 28;90 0 28"/>
+    <g transform="scale(1.4)">
+    <rect x="-34" y="10" width="10" height="20" rx="2" fill="#0969da"/>
+    <rect x="24" y="10" width="10" height="20" rx="2" fill="#0969da"/>
+    <rect x="-24" y="-32" width="48" height="64" rx="4" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+    <path d="M -12 -18 L 0 -28 L 12 -18 Z" fill="#57606a"/>
+    <g>
+      <animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.428571;0.457143;0.828571;0.857143;1" values="0;0;1;1;0;0"/>
+      <line x1="-44.0" y1="34.0" x2="-44.0" y2="10.8" stroke="#0969da" stroke-width="2.2"/><path d="M 0 0 l -8.4 -4.5 v 9.0 z" transform="translate(-44.0,6.0) rotate(-90.0)" fill="#0969da"/><line x1="44.0" y1="6.0" x2="44.0" y2="29.2" stroke="#0969da" stroke-width="2.2"/><path d="M 0 0 l -8.4 -4.5 v 9.0 z" transform="translate(44.0,34.0) rotate(90.0)" fill="#0969da"/>
+    </g>
+    </g>
+  </g>
+  </g>
+  <g>
+    <animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.428571;0.457143;0.828571;0.857143;1" values="0;0;1;1;0;0"/>
+    <path d="M 465.5 132.0 A 86 86 0 0 1 532.5 89.3" fill="none" stroke="#cf222e" stroke-width="3.5"/>
+    <path d="M 0 0 l -13 -7 v 14 z" transform="translate(535.5,89.3) rotate(1.0)" fill="#cf222e"/>
+  </g>
   <g opacity="0.55" transform="translate(412.0,268.8) scale(0.4)">
 <!-- Triggers and bumpers -->
     <rect x="190" y="68" width="52" height="22" rx="10" fill="#d0d7de" stroke="#6e7781" stroke-width="1.5"/>
@@ -91,7 +122,10 @@
     </g>
   </g>
   <circle cx="562.0" cy="358.8" r="13.6" fill="none" stroke="#0969da" stroke-width="1.5"/>
-  <circle cx="566.0" cy="358.8" r="9.6" fill="#0969da"/>
-  <line x1="550.0" y1="384.8" x2="570.0" y2="384.8" stroke="#0969da" stroke-width="2.5"/>
-  <path d="M 578.0 384.8 l -10 -6 v 12 z" fill="#0969da"/>
+  <circle cx="566.0" cy="358.8" r="9.6" fill="#0969da"><animate attributeName="cx" dur="7s" repeatCount="indefinite" keyTimes="0;0.428571;0.457143;0.828571;0.857143;1" values="562.0;562.0;566.0;566.0;562.0;562.0"/></circle>
+  <g>
+    <animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.428571;0.457143;0.828571;0.857143;1" values="0;0;1;1;0;0"/>
+    <line x1="550.0" y1="384.8" x2="570.0" y2="384.8" stroke="#0969da" stroke-width="2.5"/>
+    <path d="M 578.0 384.8 l -10 -6 v 12 z" fill="#0969da"/>
+  </g>
 </svg>
