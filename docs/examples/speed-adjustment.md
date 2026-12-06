@@ -1,5 +1,8 @@
 # Speed Adjustment
 
+![A top view, on a grid, of a robot that drives forward slowly with speed = 0.5, starting with its label next to the start, with a dot for every sample, so the dots sit close together. Where it starts to turn left, the speed changes to speed = 1: the robot turns quickly and drives on to the left, and the dots spread far apart. The label of the speed in use is highlighted as the robot moves.](speed-adjustment.svg#only-light){ .half }
+![A top view, on a grid, of a robot that drives forward slowly with speed = 0.5, starting with its label next to the start, with a dot for every sample, so the dots sit close together. Where it starts to turn left, the speed changes to speed = 1: the robot turns quickly and drives on to the left, and the dots spread far apart. The label of the speed in use is highlighted as the robot moves.](speed-adjustment-dark.svg#only-dark){ .half }
+
 At full power, the robot can be hard to steer in a tight space. Keep a speed
 factor in a [global variable](../language/basics.md), and multiply the
 forward, strafe and rotate values by it. This builds on `mecanum_drive` and
