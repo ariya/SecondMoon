@@ -14,7 +14,9 @@ measuring them with a ruler, a robot with a
 the pod offsets.
 
 This example uses [`mecanum_drive`](mecanum-drive.md#wheel-powers) from
-[Mecanum Drive](mecanum-drive.md).
+[Mecanum Drive](mecanum-drive.md), with the motor directions and the `"brake"`
+zero power behavior set up as shown there, so that the robot stops where it
+stops turning.
 
 ## How it works
 
@@ -46,14 +48,19 @@ X offset, and three turns give three waves to measure it from.
 
 ## Spin and record
 
-`spin` turns the robot right at power 0.7, enough to overcome the friction of
-the floor, until the Pinpoint has counted the given number of full turns. It
-reads the pose every 100 ms, prints it after every quarter turn, and returns all
-the poses it read, in a table:
+`spin` turns the robot on the spot at power 0.4, enough to overcome the
+friction of the floor, until the Pinpoint has counted the given number of full
+turns. A positive number turns it right, and a negative one, such as
+`spin(-2)`, turns it left. It reads the pose every 100 ms, prints it after
+every quarter turn, and returns all the poses it read, in a table:
 
 ```lua
 function spin(turns)
-  mecanum_drive(0, 0, 0.7)
+  local power = 0.4
+  if turns < 0 then
+    power = -1 * power
+  end
+  mecanum_drive(0, 0, power)
   local prev = pinpoint.pose().heading
   local total, shown = 0, 0
   local poses = {}
@@ -67,7 +74,7 @@ function spin(turns)
       print(string.format("%5.0f°  x %6.2f  y %6.2f", math.deg(total), p.x, p.y))
       shown = quarter
     end
-    if math.abs(total) >= turns * 2 * math.pi then
+    if math.abs(total) >= math.abs(turns) * 2 * math.pi then
       break
     end
     time.sleep(0.1)
@@ -82,37 +89,40 @@ between two reads, wrapped with
 [`math.wrap_radians`](../language/functions.md#robot-helpers), to count the
 turns.
 
-Try it first with the offsets you have, for example 0, and spin two turns.
-`spin` returns every pose it read, about twenty per turn, so count them with
-`#` instead of printing them all:
+Try it first with the offsets you have, for example 0, and spin two turns to
+the right:
 
 ```lua
 > pinpoint.init{pods = "4_bar", x_offset = 0, y_offset = 0}
 ready
-> #spin(2)
- -103°  x   5.61  y  10.49
- -187°  x  14.33  y   5.07
- -272°  x   9.73  y  -4.11
- -378°  x  -0.59  y   2.35
- -463°  x   5.69  y  10.50
- -548°  x  14.36  y   4.95
- -633°  x   9.58  y  -4.17
- -740°  x  -0.60  y   2.55
-38
+> local poses = spin(2)
+  -99°  x   5.13  y  10.38
+ -190°  x  14.40  y   4.79
+ -277°  x   9.13  y  -4.31
+ -364°  x  -0.20  y   0.53
+ -452°  x   4.20  y  10.08
+ -551°  x  14.45  y   4.56
+ -639°  x   8.91  y  -4.37
+ -726°  x  -0.28  y   0.75
 ```
 
-The quarter-turn lines appear as the robot turns, and the result comes once it
-stops.
+The quarter-turn lines appear as the robot turns. `spin` returns every pose it
+read, about twenty per turn, so keep them in `poses` rather than have the REPL
+print them all.
 
 ## Find the offsets
 
-`find_offsets` spins, then fits the poses to the path the tracked point
-follows. It prints the offsets and also returns them, so that a program can
-use them:
+`find_offsets` spins to the right, then the same number of turns to the left,
+and fits all the poses to the path the tracked point follows. It prints the
+offsets and also returns them, so that a program can use them:
 
 ```lua
 function find_offsets(turns)
   local poses = spin(turns)
+  time.sleep(0.5)                -- let the robot come to rest
+  for _, p in ipairs(spin(-turns)) do
+    poses[#poses + 1] = p
+  end
   local n = #poses
   local c, s, x, y, cx_sy, cy_sx = 0, 0, 0, 0, 0, 0
   for _, p in ipairs(poses) do
@@ -142,26 +152,31 @@ the right way (see [init](../robot/pinpoint.md#init)), since turning on the
 spot cannot tell. A pod that counts the wrong way only flips the sign of its offset,
 so `find_offsets` gives the right size with the wrong sign, and the robot still
 seems to turn perfectly. Only driving straight shows the mistake. Give the same
-pod type and directions here, but with both offsets 0. Then turn three times:
+pod type and directions here, but with both offsets 0. Then turn twice each
+way, four turns in all:
 
 ```lua
 > pinpoint.init{pods = "4_bar", x_offset = 0, y_offset = 0}
 ready
-> find_offsets(3)
- -106°  x   6.06  y  10.56
- -191°  x  14.44  y   4.61
- -276°  x   9.26  y  -4.27
- -361°  x  -0.04  y   0.08
- -467°  x   6.15  y  10.57
- -551°  x  14.46  y   4.54
- -636°  x   9.20  y  -4.29
- -721°  x  -0.07  y   0.17
- -828°  x   6.26  y  10.58
- -912°  x  14.48  y   4.43
- -997°  x   9.08  y  -4.33
--1082°  x  -0.11  y   0.26
+> find_offsets(2)
+ -100°  x   5.25  y  10.41
+ -192°  x  14.48  y   4.42
+ -280°  x   8.68  y  -4.43
+ -369°  x  -0.37  y   1.08
+ -457°  x   4.82  y  10.30
+ -544°  x  14.21  y   5.44
+ -632°  x   9.69  y  -4.12
+ -720°  x  -0.02  y   0.04
+   97°  x   7.93  y  -4.55
+  185°  x  14.59  y   3.61
+  272°  x   6.70  y  10.62
+  372°  x  -0.45  y   1.39
+  460°  x   8.31  y  -4.49
+  548°  x  14.54  y   4.02
+  636°  x   6.28  y  10.59
+  723°  x  -0.61  y   2.59
 x offset -3.00  y offset -7.00
--3.000044545317	-7.0000984480572
+-3.0001061761809	-6.9999160809627
 ```
 
 The last line shows the two values `find_offsets` returns, the x offset and
@@ -169,7 +184,9 @@ the y offset.
 
 The wrong point goes round in a circle and comes back near 0 after every full
 turn. After half a turn it is farthest away, at twice the offsets, since 14 is
-twice 7, and 6 is twice 3.
+twice 7, and 6 is twice 3. The turns to the left go round the same circle the
+other way. They start where the robot stopped, a little past its last full
+turn, so their lines are on other spots of the circle.
 
 As the drawing in [How it works](#how-it-works) shows, with the x offset at 0,
 x of the pose follows a wave whose height is the x offset. `find_offsets`
@@ -246,7 +263,7 @@ Here both pods count the right way. A pod reported as `reverse` needs
 [`pinpoint.init`](../robot/pinpoint.md#init).
 
 `spin_calibrate` puts it all together. Give it only the pod type. It finds the
-pod directions, finds the offsets with three turns, gives both to the
+pod directions, finds the offsets with two turns each way, gives both to the
 Pinpoint, then turns once more to check them. With the right offsets, the
 center stays where it is during that turn, so the pose should stay at 0 the
 whole time, not only at the end, where a full turn hides any error.
@@ -256,7 +273,7 @@ function spin_calibrate(pods)
   pinpoint.init{pods = pods, x_offset = 0, y_offset = 0}
   local x_dir, y_dir = find_directions()
   pinpoint.init{pods = pods, x_offset = 0, y_offset = 0, x_direction = x_dir, y_direction = y_dir}
-  local x_offset, y_offset = find_offsets(3)
+  local x_offset, y_offset = find_offsets(2)
   time.sleep(0.5)                -- let the robot come to rest
   pinpoint.init{pods = pods, x_offset = x_offset, y_offset = y_offset,
                 x_direction = x_dir, y_direction = y_dir}
@@ -266,7 +283,7 @@ function spin_calibrate(pods)
     drift = math.max(drift, math.sqrt(p.x * p.x + p.y * p.y))
   end
   print(string.format("Drift at most %.2f in", drift))
-  if drift < 0.5 then
+  if drift < 1 then
     print(string.format("OK, use pinpoint.init{pods = %q, x_offset = %.2f, "
       .. "y_offset = %.2f, x_direction = %q, y_direction = %q}",
       pods, x_offset, y_offset, x_dir, y_dir))
@@ -281,8 +298,8 @@ calibrates the IMU, which needs the robot to be still. `find_directions` and
 [`spin`](#spin-and-record) stop the wheels before they return, and
 `find_directions` and the pause give the robot time to come to rest.
 
-`drift` is the farthest the pose got from 0 during the checking turn. Half an
-inch allows for a little wheel slip; tighten it if your robot turns cleanly.
+`drift` is the farthest the pose got from 0 during the checking turn. One inch
+allows for a little wheel slip; tighten it if your robot turns cleanly.
 Too much drift means that the robot slid around or did not turn on the spot.
 
 Put the robot on the floor and run it:
@@ -290,29 +307,33 @@ Put the robot on the floor and run it:
 ```lua
 > spin_calibrate("4_bar")
 X pod forward and Y pod forward
- -102°  x   5.63  y  10.75
- -185°  x  14.33  y   5.59
- -270°  x  10.07  y  -3.73
- -376°  x  -0.48  y   2.37
- -461°  x   5.51  y  10.72
- -546°  x  14.36  y   5.52
- -631°  x   9.96  y  -3.78
- -737°  x  -0.49  y   2.45
- -822°  x   5.60  y  10.74
- -907°  x  14.40  y   5.37
- -992°  x   9.80  y  -3.84
--1099°  x  -0.51  y   2.65
+ -100°  x   5.32  y  10.71
+ -180°  x  14.06  y   6.29
+ -281°  x   8.72  y  -4.14
+ -369°  x  -0.31  y   1.39
+ -457°  x   4.90  y  10.60
+ -545°  x  14.29  y   5.70
+ -633°  x   9.72  y  -3.84
+ -721°  x   0.02  y   0.40
+   97°  x   7.94  y  -4.27
+  185°  x  14.65  y   3.87
+  273°  x   6.76  y  10.91
+  361°  x  -0.56  y   3.27
+  461°  x   8.45  y  -4.19
+  549°  x  14.59  y   4.42
+  637°  x   6.20  y  10.86
+  725°  x  -0.53  y   2.72
 x offset -3.01  y offset -7.00
 Checking with one more turn
- -106°  x   0.00  y  -0.02
- -190°  x  -0.01  y  -0.02
- -274°  x  -0.02  y  -0.01
- -380°  x   0.00  y  -0.00
-Drift at most 0.02 in
+  -97°  x   0.00  y  -0.01
+ -185°  x  -0.00  y  -0.01
+ -273°  x  -0.01  y  -0.00
+ -361°  x   0.00  y  -0.00
+Drift at most 0.01 in
 OK, use pinpoint.init{pods = "4_bar", x_offset = -3.01, y_offset = -7.00, x_direction = "forward", y_direction = "forward"}
 ```
 
-After the first three turns the tracked point goes round in a circle, as before.
+During the first four turns the tracked point goes round in a circle, as before.
 During the checking turn it stays at 0, so the offsets are right, and the
 Pinpoint is now set up with them. From now on, use the
 [`pinpoint.init`](../robot/pinpoint.md#init) it printed in your program.
