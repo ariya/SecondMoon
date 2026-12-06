@@ -105,8 +105,8 @@ Instead of typing each move, put them in a function. This one drives forward,
 strafes right, drives backward, then strafes left, each for 3 seconds at power
 0.3, so the robot ends up roughly where it started:
 
-![A top view of a mecanum robot driving a square while always facing forward. From the solid robot at the bottom left, it drives forward, strafes right, drives backward, then strafes left, and ends where it started.](drive-square.svg#only-light){ .half }
-![A top view of a mecanum robot driving a square while always facing forward. From the solid robot at the bottom left, it drives forward, strafes right, drives backward, then strafes left, and ends where it started.](drive-square-dark.svg#only-dark){ .half }
+![A top view of a mecanum robot driving a square while always facing forward. From the bottom left, it drives forward, strafes right, drives backward, then strafes left, and ends where it started.](drive-square.svg#only-light){ .half }
+![A top view of a mecanum robot driving a square while always facing forward. From the bottom left, it drives forward, strafes right, drives backward, then strafes left, and ends where it started.](drive-square-dark.svg#only-dark){ .half }
 
 ```lua
 function drive_square()

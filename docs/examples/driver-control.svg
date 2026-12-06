@@ -2,7 +2,25 @@
   <rect width="870" height="420" rx="6" fill="#ffffff"/>
   <text x="155.0" y="34" text-anchor="middle" font-weight="bold" fill="#24292f">Left stick up: forward</text>
   <rect x="30" y="50" width="250" height="230" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
-  <g transform="translate(155.0,172) rotate(0)">
+  <line x1="155" y1="218" x2="155" y2="148" stroke="#6e7781" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round" opacity="0.6"><animate attributeName="x2" dur="7s" repeatCount="indefinite" keyTimes="0;0.0285714;0.257143;1" values="155;155;155;155"/><animate attributeName="y2" dur="7s" repeatCount="indefinite" keyTimes="0;0.0285714;0.257143;1" values="218;218;148;148"/></line>
+  <g transform="translate(155,218)" opacity="0.3">
+    <rect x="-31.2" y="-41.6" width="62.4" height="83.2" rx="5" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+    <path d="M -15.6 -23.4 L 0 -36.4 L 15.6 -23.4 Z" fill="#57606a"/>
+    <clipPath id="dcgfwdfl"><rect x="-44.2" y="-40.3" width="13.0" height="28.6" rx="2"/></clipPath>
+    <rect x="-44.2" y="-40.3" width="13.0" height="28.6" rx="2" fill="#57606a"/>
+    <g clip-path="url(#dcgfwdfl)" stroke="#afb8c1" stroke-width="2"><line x1="-50.7" y1="-66.5" x2="-24.7" y2="-40.5"/><line x1="-50.7" y1="-61.0" x2="-24.7" y2="-35.0"/><line x1="-50.7" y1="-55.5" x2="-24.7" y2="-29.5"/><line x1="-50.7" y1="-50.0" x2="-24.7" y2="-24.0"/><line x1="-50.7" y1="-44.5" x2="-24.7" y2="-18.5"/><line x1="-50.7" y1="-39.0" x2="-24.7" y2="-13.0"/><line x1="-50.7" y1="-33.5" x2="-24.7" y2="-7.5"/><line x1="-50.7" y1="-28.0" x2="-24.7" y2="-2.0"/><line x1="-50.7" y1="-22.5" x2="-24.7" y2="3.5"/><line x1="-50.7" y1="-17.0" x2="-24.7" y2="9.0"/><line x1="-50.7" y1="-11.5" x2="-24.7" y2="14.5"/></g>
+    <clipPath id="dcgfwdfr"><rect x="31.2" y="-40.3" width="13.0" height="28.6" rx="2"/></clipPath>
+    <rect x="31.2" y="-40.3" width="13.0" height="28.6" rx="2" fill="#57606a"/>
+    <g clip-path="url(#dcgfwdfr)" stroke="#afb8c1" stroke-width="2"><line x1="24.7" y1="-40.5" x2="50.7" y2="-66.5"/><line x1="24.7" y1="-35.0" x2="50.7" y2="-61.0"/><line x1="24.7" y1="-29.5" x2="50.7" y2="-55.5"/><line x1="24.7" y1="-24.0" x2="50.7" y2="-50.0"/><line x1="24.7" y1="-18.5" x2="50.7" y2="-44.5"/><line x1="24.7" y1="-13.0" x2="50.7" y2="-39.0"/><line x1="24.7" y1="-7.5" x2="50.7" y2="-33.5"/><line x1="24.7" y1="-2.0" x2="50.7" y2="-28.0"/><line x1="24.7" y1="3.5" x2="50.7" y2="-22.5"/><line x1="24.7" y1="9.0" x2="50.7" y2="-17.0"/><line x1="24.7" y1="14.5" x2="50.7" y2="-11.5"/></g>
+    <clipPath id="dcgfwdbl"><rect x="-44.2" y="11.7" width="13.0" height="28.6" rx="2"/></clipPath>
+    <rect x="-44.2" y="11.7" width="13.0" height="28.6" rx="2" fill="#57606a"/>
+    <g clip-path="url(#dcgfwdbl)" stroke="#afb8c1" stroke-width="2"><line x1="-50.7" y1="11.5" x2="-24.7" y2="-14.5"/><line x1="-50.7" y1="17.0" x2="-24.7" y2="-9.0"/><line x1="-50.7" y1="22.5" x2="-24.7" y2="-3.5"/><line x1="-50.7" y1="28.0" x2="-24.7" y2="2.0"/><line x1="-50.7" y1="33.5" x2="-24.7" y2="7.5"/><line x1="-50.7" y1="39.0" x2="-24.7" y2="13.0"/><line x1="-50.7" y1="44.5" x2="-24.7" y2="18.5"/><line x1="-50.7" y1="50.0" x2="-24.7" y2="24.0"/><line x1="-50.7" y1="55.5" x2="-24.7" y2="29.5"/><line x1="-50.7" y1="61.0" x2="-24.7" y2="35.0"/><line x1="-50.7" y1="66.5" x2="-24.7" y2="40.5"/></g>
+    <clipPath id="dcgfwdbr"><rect x="31.2" y="11.7" width="13.0" height="28.6" rx="2"/></clipPath>
+    <rect x="31.2" y="11.7" width="13.0" height="28.6" rx="2" fill="#57606a"/>
+    <g clip-path="url(#dcgfwdbr)" stroke="#afb8c1" stroke-width="2"><line x1="24.7" y1="-14.5" x2="50.7" y2="11.5"/><line x1="24.7" y1="-9.0" x2="50.7" y2="17.0"/><line x1="24.7" y1="-3.5" x2="50.7" y2="22.5"/><line x1="24.7" y1="2.0" x2="50.7" y2="28.0"/><line x1="24.7" y1="7.5" x2="50.7" y2="33.5"/><line x1="24.7" y1="13.0" x2="50.7" y2="39.0"/><line x1="24.7" y1="18.5" x2="50.7" y2="44.5"/><line x1="24.7" y1="24.0" x2="50.7" y2="50.0"/><line x1="24.7" y1="29.5" x2="50.7" y2="55.5"/><line x1="24.7" y1="35.0" x2="50.7" y2="61.0"/><line x1="24.7" y1="40.5" x2="50.7" y2="66.5"/></g>
+  </g>
+  <g transform="translate(155,218)">
+    <animateTransform attributeName="transform" type="translate" dur="7s" repeatCount="indefinite" keyTimes="0;0.0285714;0.257143;1" values="155 218;155 218;155 148;155 148"/>
     <rect x="-31.2" y="-41.6" width="62.4" height="83.2" rx="5" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
     <path d="M -15.6 -23.4 L 0 -36.4 L 15.6 -23.4 Z" fill="#57606a"/>
     <clipPath id="dcfwdfl"><rect x="-44.2" y="-40.3" width="13.0" height="28.6" rx="2"/></clipPath>
@@ -17,8 +35,11 @@
     <clipPath id="dcfwdbr"><rect x="31.2" y="11.7" width="13.0" height="28.6" rx="2"/></clipPath>
     <rect x="31.2" y="11.7" width="13.0" height="28.6" rx="2" fill="#57606a"/>
     <g clip-path="url(#dcfwdbr)" stroke="#afb8c1" stroke-width="2"><line x1="24.7" y1="-14.5" x2="50.7" y2="11.5"/><line x1="24.7" y1="-9.0" x2="50.7" y2="17.0"/><line x1="24.7" y1="-3.5" x2="50.7" y2="22.5"/><line x1="24.7" y1="2.0" x2="50.7" y2="28.0"/><line x1="24.7" y1="7.5" x2="50.7" y2="33.5"/><line x1="24.7" y1="13.0" x2="50.7" y2="39.0"/><line x1="24.7" y1="18.5" x2="50.7" y2="44.5"/><line x1="24.7" y1="24.0" x2="50.7" y2="50.0"/><line x1="24.7" y1="29.5" x2="50.7" y2="55.5"/><line x1="24.7" y1="35.0" x2="50.7" y2="61.0"/><line x1="24.7" y1="40.5" x2="50.7" y2="66.5"/></g>
+    <g>
+      <animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.0285714;0.257143;0.285714;1" values="0;1;1;0;0"/>
+      <line x1="0" y1="-48" x2="0" y2="-70" stroke="#cf222e" stroke-width="3.5"/><path d="M 0 0 l -10 -5.5 v 11.0 z" transform="translate(0,-80) rotate(-90)" fill="#cf222e"/>
+    </g>
   </g>
-  <g transform="rotate(0,155.0,172)"><line x1="155.0" y1="122.0" x2="155.0" y2="72.0" stroke="#cf222e" stroke-width="3.5"/><path d="M 0 0 l -10 -5.5 v 11.0 z" transform="translate(155.0,64.0) rotate(-90.0)" fill="#cf222e"/></g>
   <g opacity="0.55" transform="translate(27.0,268.8) scale(0.4)">
 <!-- Triggers and bumpers -->
     <rect x="190" y="68" width="52" height="22" rx="10" fill="#d0d7de" stroke="#6e7781" stroke-width="1.5"/>
@@ -51,12 +72,33 @@
     </g>
   </g>
   <circle cx="113.0" cy="334.8" r="13.6" fill="none" stroke="#0969da" stroke-width="1.5"/>
-  <circle cx="113.0" cy="330.8" r="9.6" fill="#0969da"/>
-  <line x1="87.0" y1="342.8" x2="87.0" y2="322.8" stroke="#0969da" stroke-width="2.5"/><path d="M 0 0 l -10 -5.5 v 11.0 z" transform="translate(87.0,314.8) rotate(-90.0)" fill="#0969da"/>
+  <circle cx="113.0" cy="330.8" r="9.6" fill="#0969da"><animate attributeName="cy" dur="7s" repeatCount="indefinite" keyTimes="0;0.0285714;0.257143;0.285714;1" values="334.8;330.8;330.8;334.8;334.8"/></circle>
+  <g>
+    <animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.0285714;0.257143;0.285714;1" values="0;1;1;0;0"/>
+    <line x1="87.0" y1="342.8" x2="87.0" y2="322.8" stroke="#0969da" stroke-width="2.5"/><path d="M 0 0 l -10 -5.5 v 11.0 z" transform="translate(87.0,314.8) rotate(-90.0)" fill="#0969da"/>
+  </g>
 
   <text x="435.0" y="34" text-anchor="middle" font-weight="bold" fill="#24292f">Left stick left: strafe left</text>
   <rect x="310" y="50" width="250" height="230" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
-  <g transform="translate(435.0,172) rotate(0)">
+  <line x1="500" y1="172" x2="430" y2="172" stroke="#6e7781" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round" opacity="0.6"><animate attributeName="x2" dur="7s" repeatCount="indefinite" keyTimes="0;0.314286;0.542857;1" values="500;500;430;430"/><animate attributeName="y2" dur="7s" repeatCount="indefinite" keyTimes="0;0.314286;0.542857;1" values="172;172;172;172"/></line>
+  <g transform="translate(500,172)" opacity="0.3">
+    <rect x="-31.2" y="-41.6" width="62.4" height="83.2" rx="5" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+    <path d="M -15.6 -23.4 L 0 -36.4 L 15.6 -23.4 Z" fill="#57606a"/>
+    <clipPath id="dcgleftfl"><rect x="-44.2" y="-40.3" width="13.0" height="28.6" rx="2"/></clipPath>
+    <rect x="-44.2" y="-40.3" width="13.0" height="28.6" rx="2" fill="#57606a"/>
+    <g clip-path="url(#dcgleftfl)" stroke="#afb8c1" stroke-width="2"><line x1="-50.7" y1="-66.5" x2="-24.7" y2="-40.5"/><line x1="-50.7" y1="-61.0" x2="-24.7" y2="-35.0"/><line x1="-50.7" y1="-55.5" x2="-24.7" y2="-29.5"/><line x1="-50.7" y1="-50.0" x2="-24.7" y2="-24.0"/><line x1="-50.7" y1="-44.5" x2="-24.7" y2="-18.5"/><line x1="-50.7" y1="-39.0" x2="-24.7" y2="-13.0"/><line x1="-50.7" y1="-33.5" x2="-24.7" y2="-7.5"/><line x1="-50.7" y1="-28.0" x2="-24.7" y2="-2.0"/><line x1="-50.7" y1="-22.5" x2="-24.7" y2="3.5"/><line x1="-50.7" y1="-17.0" x2="-24.7" y2="9.0"/><line x1="-50.7" y1="-11.5" x2="-24.7" y2="14.5"/></g>
+    <clipPath id="dcgleftfr"><rect x="31.2" y="-40.3" width="13.0" height="28.6" rx="2"/></clipPath>
+    <rect x="31.2" y="-40.3" width="13.0" height="28.6" rx="2" fill="#57606a"/>
+    <g clip-path="url(#dcgleftfr)" stroke="#afb8c1" stroke-width="2"><line x1="24.7" y1="-40.5" x2="50.7" y2="-66.5"/><line x1="24.7" y1="-35.0" x2="50.7" y2="-61.0"/><line x1="24.7" y1="-29.5" x2="50.7" y2="-55.5"/><line x1="24.7" y1="-24.0" x2="50.7" y2="-50.0"/><line x1="24.7" y1="-18.5" x2="50.7" y2="-44.5"/><line x1="24.7" y1="-13.0" x2="50.7" y2="-39.0"/><line x1="24.7" y1="-7.5" x2="50.7" y2="-33.5"/><line x1="24.7" y1="-2.0" x2="50.7" y2="-28.0"/><line x1="24.7" y1="3.5" x2="50.7" y2="-22.5"/><line x1="24.7" y1="9.0" x2="50.7" y2="-17.0"/><line x1="24.7" y1="14.5" x2="50.7" y2="-11.5"/></g>
+    <clipPath id="dcgleftbl"><rect x="-44.2" y="11.7" width="13.0" height="28.6" rx="2"/></clipPath>
+    <rect x="-44.2" y="11.7" width="13.0" height="28.6" rx="2" fill="#57606a"/>
+    <g clip-path="url(#dcgleftbl)" stroke="#afb8c1" stroke-width="2"><line x1="-50.7" y1="11.5" x2="-24.7" y2="-14.5"/><line x1="-50.7" y1="17.0" x2="-24.7" y2="-9.0"/><line x1="-50.7" y1="22.5" x2="-24.7" y2="-3.5"/><line x1="-50.7" y1="28.0" x2="-24.7" y2="2.0"/><line x1="-50.7" y1="33.5" x2="-24.7" y2="7.5"/><line x1="-50.7" y1="39.0" x2="-24.7" y2="13.0"/><line x1="-50.7" y1="44.5" x2="-24.7" y2="18.5"/><line x1="-50.7" y1="50.0" x2="-24.7" y2="24.0"/><line x1="-50.7" y1="55.5" x2="-24.7" y2="29.5"/><line x1="-50.7" y1="61.0" x2="-24.7" y2="35.0"/><line x1="-50.7" y1="66.5" x2="-24.7" y2="40.5"/></g>
+    <clipPath id="dcgleftbr"><rect x="31.2" y="11.7" width="13.0" height="28.6" rx="2"/></clipPath>
+    <rect x="31.2" y="11.7" width="13.0" height="28.6" rx="2" fill="#57606a"/>
+    <g clip-path="url(#dcgleftbr)" stroke="#afb8c1" stroke-width="2"><line x1="24.7" y1="-14.5" x2="50.7" y2="11.5"/><line x1="24.7" y1="-9.0" x2="50.7" y2="17.0"/><line x1="24.7" y1="-3.5" x2="50.7" y2="22.5"/><line x1="24.7" y1="2.0" x2="50.7" y2="28.0"/><line x1="24.7" y1="7.5" x2="50.7" y2="33.5"/><line x1="24.7" y1="13.0" x2="50.7" y2="39.0"/><line x1="24.7" y1="18.5" x2="50.7" y2="44.5"/><line x1="24.7" y1="24.0" x2="50.7" y2="50.0"/><line x1="24.7" y1="29.5" x2="50.7" y2="55.5"/><line x1="24.7" y1="35.0" x2="50.7" y2="61.0"/><line x1="24.7" y1="40.5" x2="50.7" y2="66.5"/></g>
+  </g>
+  <g transform="translate(500,172)">
+    <animateTransform attributeName="transform" type="translate" dur="7s" repeatCount="indefinite" keyTimes="0;0.314286;0.542857;1" values="500 172;500 172;430 172;430 172"/>
     <rect x="-31.2" y="-41.6" width="62.4" height="83.2" rx="5" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
     <path d="M -15.6 -23.4 L 0 -36.4 L 15.6 -23.4 Z" fill="#57606a"/>
     <clipPath id="dcleftfl"><rect x="-44.2" y="-40.3" width="13.0" height="28.6" rx="2"/></clipPath>
@@ -71,8 +113,11 @@
     <clipPath id="dcleftbr"><rect x="31.2" y="11.7" width="13.0" height="28.6" rx="2"/></clipPath>
     <rect x="31.2" y="11.7" width="13.0" height="28.6" rx="2" fill="#57606a"/>
     <g clip-path="url(#dcleftbr)" stroke="#afb8c1" stroke-width="2"><line x1="24.7" y1="-14.5" x2="50.7" y2="11.5"/><line x1="24.7" y1="-9.0" x2="50.7" y2="17.0"/><line x1="24.7" y1="-3.5" x2="50.7" y2="22.5"/><line x1="24.7" y1="2.0" x2="50.7" y2="28.0"/><line x1="24.7" y1="7.5" x2="50.7" y2="33.5"/><line x1="24.7" y1="13.0" x2="50.7" y2="39.0"/><line x1="24.7" y1="18.5" x2="50.7" y2="44.5"/><line x1="24.7" y1="24.0" x2="50.7" y2="50.0"/><line x1="24.7" y1="29.5" x2="50.7" y2="55.5"/><line x1="24.7" y1="35.0" x2="50.7" y2="61.0"/><line x1="24.7" y1="40.5" x2="50.7" y2="66.5"/></g>
+    <g>
+      <animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.285714;0.314286;0.542857;0.571429;1" values="0;0;1;1;0;0"/>
+      <line x1="-48" y1="0" x2="-70" y2="0" stroke="#cf222e" stroke-width="3.5"/><path d="M 0 0 l -10 -5.5 v 11.0 z" transform="translate(-80,0) rotate(180)" fill="#cf222e"/>
+    </g>
   </g>
-  <g transform="rotate(0,435.0,172)"><line x1="385.0" y1="172.0" x2="335.0" y2="172.0" stroke="#cf222e" stroke-width="3.5"/><path d="M 0 0 l -10 -5.5 v 11.0 z" transform="translate(327.0,172.0) rotate(180.0)" fill="#cf222e"/></g>
   <g opacity="0.55" transform="translate(307.0,268.8) scale(0.4)">
 <!-- Triggers and bumpers -->
     <rect x="190" y="68" width="52" height="22" rx="10" fill="#d0d7de" stroke="#6e7781" stroke-width="1.5"/>
@@ -105,12 +150,33 @@
     </g>
   </g>
   <circle cx="393.0" cy="334.8" r="13.6" fill="none" stroke="#0969da" stroke-width="1.5"/>
-  <circle cx="389.0" cy="334.8" r="9.6" fill="#0969da"/>
-  <line x1="401.0" y1="308.8" x2="381.0" y2="308.8" stroke="#0969da" stroke-width="2.5"/><path d="M 0 0 l -10 -5.5 v 11.0 z" transform="translate(373.0,308.8) rotate(180.0)" fill="#0969da"/>
+  <circle cx="389.0" cy="334.8" r="9.6" fill="#0969da"><animate attributeName="cx" dur="7s" repeatCount="indefinite" keyTimes="0;0.285714;0.314286;0.542857;0.571429;1" values="393.0;393.0;389.0;389.0;393.0;393.0"/></circle>
+  <g>
+    <animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.285714;0.314286;0.542857;0.571429;1" values="0;0;1;1;0;0"/>
+    <line x1="401.0" y1="308.8" x2="381.0" y2="308.8" stroke="#0969da" stroke-width="2.5"/><path d="M 0 0 l -10 -5.5 v 11.0 z" transform="translate(373.0,308.8) rotate(180.0)" fill="#0969da"/>
+  </g>
 
   <text x="715.0" y="34" text-anchor="middle" font-weight="bold" fill="#24292f">Right stick right: turn right</text>
   <rect x="590" y="50" width="250" height="230" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
-  <g transform="translate(715.0,172) rotate(15)">
+  <g transform="translate(715.0,172)" opacity="0.3">
+    <rect x="-31.2" y="-41.6" width="62.4" height="83.2" rx="5" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+    <path d="M -15.6 -23.4 L 0 -36.4 L 15.6 -23.4 Z" fill="#57606a"/>
+    <clipPath id="dcgturnfl"><rect x="-44.2" y="-40.3" width="13.0" height="28.6" rx="2"/></clipPath>
+    <rect x="-44.2" y="-40.3" width="13.0" height="28.6" rx="2" fill="#57606a"/>
+    <g clip-path="url(#dcgturnfl)" stroke="#afb8c1" stroke-width="2"><line x1="-50.7" y1="-66.5" x2="-24.7" y2="-40.5"/><line x1="-50.7" y1="-61.0" x2="-24.7" y2="-35.0"/><line x1="-50.7" y1="-55.5" x2="-24.7" y2="-29.5"/><line x1="-50.7" y1="-50.0" x2="-24.7" y2="-24.0"/><line x1="-50.7" y1="-44.5" x2="-24.7" y2="-18.5"/><line x1="-50.7" y1="-39.0" x2="-24.7" y2="-13.0"/><line x1="-50.7" y1="-33.5" x2="-24.7" y2="-7.5"/><line x1="-50.7" y1="-28.0" x2="-24.7" y2="-2.0"/><line x1="-50.7" y1="-22.5" x2="-24.7" y2="3.5"/><line x1="-50.7" y1="-17.0" x2="-24.7" y2="9.0"/><line x1="-50.7" y1="-11.5" x2="-24.7" y2="14.5"/></g>
+    <clipPath id="dcgturnfr"><rect x="31.2" y="-40.3" width="13.0" height="28.6" rx="2"/></clipPath>
+    <rect x="31.2" y="-40.3" width="13.0" height="28.6" rx="2" fill="#57606a"/>
+    <g clip-path="url(#dcgturnfr)" stroke="#afb8c1" stroke-width="2"><line x1="24.7" y1="-40.5" x2="50.7" y2="-66.5"/><line x1="24.7" y1="-35.0" x2="50.7" y2="-61.0"/><line x1="24.7" y1="-29.5" x2="50.7" y2="-55.5"/><line x1="24.7" y1="-24.0" x2="50.7" y2="-50.0"/><line x1="24.7" y1="-18.5" x2="50.7" y2="-44.5"/><line x1="24.7" y1="-13.0" x2="50.7" y2="-39.0"/><line x1="24.7" y1="-7.5" x2="50.7" y2="-33.5"/><line x1="24.7" y1="-2.0" x2="50.7" y2="-28.0"/><line x1="24.7" y1="3.5" x2="50.7" y2="-22.5"/><line x1="24.7" y1="9.0" x2="50.7" y2="-17.0"/><line x1="24.7" y1="14.5" x2="50.7" y2="-11.5"/></g>
+    <clipPath id="dcgturnbl"><rect x="-44.2" y="11.7" width="13.0" height="28.6" rx="2"/></clipPath>
+    <rect x="-44.2" y="11.7" width="13.0" height="28.6" rx="2" fill="#57606a"/>
+    <g clip-path="url(#dcgturnbl)" stroke="#afb8c1" stroke-width="2"><line x1="-50.7" y1="11.5" x2="-24.7" y2="-14.5"/><line x1="-50.7" y1="17.0" x2="-24.7" y2="-9.0"/><line x1="-50.7" y1="22.5" x2="-24.7" y2="-3.5"/><line x1="-50.7" y1="28.0" x2="-24.7" y2="2.0"/><line x1="-50.7" y1="33.5" x2="-24.7" y2="7.5"/><line x1="-50.7" y1="39.0" x2="-24.7" y2="13.0"/><line x1="-50.7" y1="44.5" x2="-24.7" y2="18.5"/><line x1="-50.7" y1="50.0" x2="-24.7" y2="24.0"/><line x1="-50.7" y1="55.5" x2="-24.7" y2="29.5"/><line x1="-50.7" y1="61.0" x2="-24.7" y2="35.0"/><line x1="-50.7" y1="66.5" x2="-24.7" y2="40.5"/></g>
+    <clipPath id="dcgturnbr"><rect x="31.2" y="11.7" width="13.0" height="28.6" rx="2"/></clipPath>
+    <rect x="31.2" y="11.7" width="13.0" height="28.6" rx="2" fill="#57606a"/>
+    <g clip-path="url(#dcgturnbr)" stroke="#afb8c1" stroke-width="2"><line x1="24.7" y1="-14.5" x2="50.7" y2="11.5"/><line x1="24.7" y1="-9.0" x2="50.7" y2="17.0"/><line x1="24.7" y1="-3.5" x2="50.7" y2="22.5"/><line x1="24.7" y1="2.0" x2="50.7" y2="28.0"/><line x1="24.7" y1="7.5" x2="50.7" y2="33.5"/><line x1="24.7" y1="13.0" x2="50.7" y2="39.0"/><line x1="24.7" y1="18.5" x2="50.7" y2="44.5"/><line x1="24.7" y1="24.0" x2="50.7" y2="50.0"/><line x1="24.7" y1="29.5" x2="50.7" y2="55.5"/><line x1="24.7" y1="35.0" x2="50.7" y2="61.0"/><line x1="24.7" y1="40.5" x2="50.7" y2="66.5"/></g>
+  </g>
+  <g transform="translate(715.0,172)">
+  <g>
+    <animateTransform attributeName="transform" type="rotate" dur="7s" repeatCount="indefinite" keyTimes="0;0.6;0.828571;1" values="0;0;60;60"/>
     <rect x="-31.2" y="-41.6" width="62.4" height="83.2" rx="5" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
     <path d="M -15.6 -23.4 L 0 -36.4 L 15.6 -23.4 Z" fill="#57606a"/>
     <clipPath id="dcturnfl"><rect x="-44.2" y="-40.3" width="13.0" height="28.6" rx="2"/></clipPath>
@@ -126,8 +192,12 @@
     <rect x="31.2" y="11.7" width="13.0" height="28.6" rx="2" fill="#57606a"/>
     <g clip-path="url(#dcturnbr)" stroke="#afb8c1" stroke-width="2"><line x1="24.7" y1="-14.5" x2="50.7" y2="11.5"/><line x1="24.7" y1="-9.0" x2="50.7" y2="17.0"/><line x1="24.7" y1="-3.5" x2="50.7" y2="22.5"/><line x1="24.7" y1="2.0" x2="50.7" y2="28.0"/><line x1="24.7" y1="7.5" x2="50.7" y2="33.5"/><line x1="24.7" y1="13.0" x2="50.7" y2="39.0"/><line x1="24.7" y1="18.5" x2="50.7" y2="44.5"/><line x1="24.7" y1="24.0" x2="50.7" y2="50.0"/><line x1="24.7" y1="29.5" x2="50.7" y2="55.5"/><line x1="24.7" y1="35.0" x2="50.7" y2="61.0"/><line x1="24.7" y1="40.5" x2="50.7" y2="66.5"/></g>
   </g>
-  <path d="M 657.8 139.0 A 66 66 0 0 1 757.4 121.4" fill="none" stroke="#cf222e" stroke-width="3.5"/>
-  <path d="M 0 0 l -13 -7 v 14 z" transform="translate(757.4,121.4) rotate(48.0)" fill="#cf222e"/>
+  </g>
+  <g>
+    <animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.571429;0.6;0.828571;0.857143;1" values="0;0;1;1;0;0"/>
+    <path d="M 657.8 139.0 A 66 66 0 0 1 757.4 121.4" fill="none" stroke="#cf222e" stroke-width="3.5"/>
+    <path d="M 0 0 l -13 -7 v 14 z" transform="translate(757.4,121.4) rotate(48.0)" fill="#cf222e"/>
+  </g>
   <g opacity="0.55" transform="translate(587.0,268.8) scale(0.4)">
 <!-- Triggers and bumpers -->
     <rect x="190" y="68" width="52" height="22" rx="10" fill="#d0d7de" stroke="#6e7781" stroke-width="1.5"/>
@@ -160,6 +230,9 @@
     </g>
   </g>
   <circle cx="737.0" cy="358.8" r="13.6" fill="none" stroke="#0969da" stroke-width="1.5"/>
-  <circle cx="741.0" cy="358.8" r="9.6" fill="#0969da"/>
-  <line x1="727.0" y1="384.8" x2="747.0" y2="384.8" stroke="#0969da" stroke-width="2.5"/><path d="M 0 0 l -10 -5.5 v 11.0 z" transform="translate(755.0,384.8) rotate(0.0)" fill="#0969da"/>
+  <circle cx="741.0" cy="358.8" r="9.6" fill="#0969da"><animate attributeName="cx" dur="7s" repeatCount="indefinite" keyTimes="0;0.571429;0.6;0.828571;0.857143;1" values="737.0;737.0;741.0;741.0;737.0;737.0"/></circle>
+  <g>
+    <animate attributeName="opacity" dur="7s" repeatCount="indefinite" keyTimes="0;0.571429;0.6;0.828571;0.857143;1" values="0;0;1;1;0;0"/>
+    <line x1="727.0" y1="384.8" x2="747.0" y2="384.8" stroke="#0969da" stroke-width="2.5"/><path d="M 0 0 l -10 -5.5 v 11.0 z" transform="translate(755.0,384.8) rotate(0.0)" fill="#0969da"/>
+  </g>
 </svg>
