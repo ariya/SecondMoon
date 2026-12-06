@@ -1,5 +1,8 @@
 # Location Tracking
 
+![Left: top view, on a grid, of a robot that drives forward from the start, turns right, then goes straight, with a dot for every sample of the pose and arrows showing x forward and y to the left. Right: x, y and heading of the pose over three seconds, one dot per sample. x goes up to about 11 inches in the first second, then flattens out near 14 inches once the robot faces right. y stays at 0 while the robot drives forward, then goes down to about −23 inches, since the robot moves to the right. The heading stays at 0, then drops to about −85° during the right turn and stays there. A dot on each chart follows the robot.](location-tracking.svg#only-light)
+![Left: top view, on a grid, of a robot that drives forward from the start, turns right, then goes straight, with a dot for every sample of the pose and arrows showing x forward and y to the left. Right: x, y and heading of the pose over three seconds, one dot per sample. x goes up to about 11 inches in the first second, then flattens out near 14 inches once the robot faces right. y stays at 0 while the robot drives forward, then goes down to about −23 inches, since the robot moves to the right. The heading stays at 0, then drops to about −85° during the right turn and stays there. A dot on each chart follows the robot.](location-tracking-dark.svg#only-dark)
+
 If the robot has a [goBILDA Pinpoint](../robot/pinpoint.md) odometry computer,
 the driving loop from [Speed Adjustment](speed-adjustment.md) can also show
 where the robot is, which way it faces and how fast it is moving:
@@ -53,6 +56,9 @@ The position is in inches, measured from where the robot was when the loop
 started: `x` is forward and `y` is to the left. `vx` and `vy` are the speeds
 along `x` and `y`, in inches per second. The heading increases as the robot
 turns left.
+
+The robot in the drawing at the top turns right, so its heading goes below 0,
+and it ends up to the right of where it started, so `y` goes below 0 too.
 
 Since `x` and `y` stay fixed to the field, so do `vx` and `vy`. They tell how
 fast the robot moves forward and sideways only while it still faces the way it
