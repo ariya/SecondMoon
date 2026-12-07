@@ -217,10 +217,19 @@
   color: var(--md-accent-fg-color);
 }
 
+/* minmax(0, 1fr) keeps a long code line from widening its column */
+.md-typeset .sm-tour {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
 @media screen and (max-width: 59.984375em) {
   .md-typeset .sm-hero,
-  .md-typeset .sm-features {
-    grid-template-columns: 1fr;
+  .md-typeset .sm-features,
+  .md-typeset .sm-tour {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .md-typeset .sm-hero__image img {

@@ -55,32 +55,73 @@ browser, so you can code from a tablet, or even from your phone.
 
 ## Quick tour
 
-The examples in this manual are written as a transcript. What you type
-comes after the `> ` prompt, and the result appears on the next lines.
+<div class="sm-tour" markdown>
+<div markdown>
 
-First, ask the robot for its [battery voltage](robot/battery.md):
-
-```lua
-> battery.voltage()
-12.7
-```
-
-Next, show a few messages in the [telemetry](robot/telemetry.md).
+Let's drive a [mecanum drivetrain](examples/mecanum-drive.md). This function
+turns forward, strafe and rotate into the powers of the four motors:
 
 ```lua
-> telemetry.add_line("Hello from my computer")
-> telemetry.add_line("Battery", battery.voltage())
+function mecanum_drive(forward, strafe, rotate)
+  local abs = math.abs
+  local sum = abs(forward) + abs(strafe) + abs(rotate)
+  local d = math.max(sum, 1)
+  local front_left  = (forward + strafe + rotate) / d
+  local front_right = (forward - strafe - rotate) / d
+  local back_left   = (forward - strafe + rotate) / d
+  local back_right  = (forward + strafe - rotate) / d
+  motor.set_power("front_left_drive", front_left)
+  motor.set_power("front_right_drive", front_right)
+  motor.set_power("back_left_drive", back_left)
+  motor.set_power("back_right_drive", back_right)
+  return {front_left, front_right, back_left, back_right}
+end
 ```
 
-From here, the examples build up step by step:
-[reading the robot heading](examples/heading.md),
-[spinning a launcher motor](examples/launcher.md),
-[tuning its PIDF gains](examples/pidf-tuning.md), driving a two-motor robot
-[like a tank](examples/tank-drive.md) or
-[arcade style](examples/arcade-drive.md) and a
-[mecanum](examples/mecanum-drive.md) drivetrain from the gamepad,
-[changing the speed](examples/speed-adjustment.md) while driving,
-[tracking where the robot is](examples/location-tracking.md) on the
-field, [calibrating the Pinpoint](examples/pinpoint-calibration.md)
-pod directions and offsets, and
-[driving relative to the field](examples/field-centric-drive.md).
+The two motors on the left are mounted the other way round, so reverse them:
+
+```lua
+motor.set_direction("front_left_drive", "reverse")
+motor.set_direction("back_left_drive", "reverse")
+```
+
+Try it at once. Strafe to the left for one second, then stop:
+
+```lua
+mecanum_drive(0, -0.3, 0)
+time.sleep(1)
+mecanum_drive(0, 0, 0)
+```
+
+</div>
+<div markdown>
+
+![A top view of a mecanum robot, with a gamepad beside it. The left stick is pushed to the left: the front-left and back-right wheels spin backward, and the robot, turned slightly to the right, strafes to its left.](strafe.svg#only-light)
+![A top view of a mecanum robot, with a gamepad beside it. The left stick is pushed to the left: the front-left and back-right wheels spin backward, and the robot, turned slightly to the right, strafes to its left.](strafe-dark.svg#only-dark)
+
+Now drive, strafe and turn with the [gamepad](robot/gamepad.md):
+
+```lua
+function drive_with_gamepad()
+  while true do
+    local pad = gamepad(1)
+    local forward = -pad.left_stick_y
+    local strafe = pad.left_stick_x
+    local rotate = pad.right_stick_x
+    mecanum_drive(forward, strafe, rotate)
+    time.sleep(0.02)
+  end
+end
+
+task.start(drive_with_gamepad)
+```
+
+That's all it takes: under 30 lines of code to drive the robot with a
+gamepad.
+
+Want more? Try [PIDF tuning](examples/pidf-tuning.md),
+[odometry tracking](examples/location-tracking.md) or
+[field-centric drive](examples/field-centric-drive.md).
+
+</div>
+</div>
