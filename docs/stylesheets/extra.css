@@ -48,8 +48,8 @@
     transition: none;
   }
 
-  .md-header--lifted ~ .md-container .md-sidebar--primary {
-    top: 4.8rem;
+  .md-sidebar--primary[hidden] {
+    display: none;
   }
 
   [data-md-toggle="drawer"]:checked ~ .md-container .md-sidebar--primary {
@@ -132,4 +132,126 @@
     margin-left: 1rem;
     margin-right: 1rem;
   }
+}
+
+/* Tabs in the header, on the right, as on a product site */
+.md-header .md-tabs {
+  display: none;
+  width: auto;
+  overflow: visible;
+  color: inherit;
+  background: none;
+  box-shadow: none;
+}
+
+.md-header .md-tabs__list {
+  display: flex;
+  margin: 0 0.4rem 0 0;
+  white-space: nowrap;
+}
+
+.md-header .md-tabs__item {
+  height: auto;
+  padding: 0 0.6rem;
+}
+
+.md-header .md-tabs__link {
+  margin-top: 0;
+  font-size: 0.75rem;
+}
+
+@media screen and (min-width: 52em) {
+  .md-header .md-tabs {
+    display: block;
+  }
+}
+
+/* Landing page: a brief on the left, the Notebook on the right */
+.md-typeset .sm-hero {
+  display: grid;
+  grid-template-columns: 8fr 5fr;
+  gap: 2.5rem;
+  align-items: center;
+  margin: 0 0 2.5rem;
+}
+
+.md-typeset .sm-hero h1 {
+  margin: 0 0 1rem;
+  font-size: 2.4em;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .sm-hero__text p {
+  font-size: 1.1em;
+}
+
+.md-typeset .sm-hero .md-button {
+  margin: 0.4rem 0.4rem 0 0;
+}
+
+.md-typeset .sm-hero__image img {
+  display: block;
+  width: 100%;
+  box-shadow: var(--md-shadow-z2);
+}
+
+.md-typeset .sm-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.md-typeset .sm-features h3 {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0;
+}
+
+.md-typeset .sm-features h3 .twemoji svg {
+  width: 1.3em;
+  height: 1.3em;
+  color: var(--md-accent-fg-color);
+}
+
+@media screen and (max-width: 59.984375em) {
+  .md-typeset .sm-hero,
+  .md-typeset .sm-features {
+    grid-template-columns: 1fr;
+  }
+
+  .md-typeset .sm-hero__image img {
+    max-width: 28rem;
+    margin: 0 auto;
+  }
+}
+
+/* The landing page has no GitHub link in the header. A CSS rule, not the
+   template, because instant navigation keeps the header between pages. */
+body:has(.sm-hero) .md-header__source {
+  display: none;
+}
+
+.md-copyright .sm-heart svg {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  fill: currentcolor;
+  color: #e5484d;
+}
+
+/* The theme puts the copyright on the left, beside the social links. The
+   landing page has only the team credit, so it goes in the middle. */
+.md-footer-meta__inner:has(.sm-heart) {
+  justify-content: center;
+}
+
+.md-copyright:has(.sm-heart) {
+  width: auto;
+  margin-right: auto;
+  margin-left: auto;
+  text-align: center;
 }

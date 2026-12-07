@@ -50,7 +50,7 @@ With the laptop still on the robot's WiFi, open that address,
 <http://192.168.43.1:9002>, in a web browser. The [Notebook](notebook.md)
 appears, ready for your first command.
 
-That's it! Head back to the [Overview](index.md) for a first tour, or browse
+That's it! Head back to the [quick tour](index.md#quick-tour), or browse
 the [Examples](examples/heading.md).
 
 ## Android Studio
@@ -76,5 +76,5 @@ With the laptop still on the robot's WiFi, open that address,
 <http://192.168.43.1:9002>, in a web browser. The [Notebook](notebook.md)
 appears, ready for your first command.
 
-That's it! Head back to the [Overview](index.md) for a first tour, or browse
+That's it! Head back to the [quick tour](index.md#quick-tour), or browse
 the [Examples](examples/heading.md).

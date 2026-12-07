@@ -6,11 +6,34 @@ repo_name = "ariya/SecondMoon"
 docs_dir = "docs"
 site_dir = "site"
 nav = [
-  { "Getting Started" = [
-    { "Overview" = "index.md" },
-    { "Setup" = "setup.md" },
-    { "Notebook" = "notebook.md" },
-    { "Control Loops" = "control-loops.md" },
+  { "Home" = "index.md" },
+  { "Guides" = [
+    { "Getting Started" = [
+      { "Setup" = "setup.md" },
+      { "Notebook" = "notebook.md" },
+      { "Control Loops" = "control-loops.md" },
+    ] },
+    { "Language" = [
+      { "Syntax" = "language/basics.md" },
+      { "Functions" = "language/functions.md" },
+      { "Branching" = "language/branching.md" },
+      { "Loops" = "language/loops.md" },
+      { "Tables" = "language/tables.md" },
+      { "Strings" = "language/strings.md" },
+      { "Errors" = "language/errors.md" },
+    ] },
+    { "On the Robot" = [
+      { "Telemetry" = "robot/telemetry.md" },
+      { "Time" = "robot/time.md" },
+      { "Task" = "robot/task.md" },
+      { "Gamepad" = "robot/gamepad.md" },
+      { "Battery" = "robot/battery.md" },
+      { "IMU" = "robot/imu.md" },
+      { "Motors" = "robot/motors.md" },
+      { "Servos" = "robot/servos.md" },
+      { "Pinpoint" = "robot/pinpoint.md" },
+      { "Publish" = "robot/publish.md" },
+    ] },
   ] },
   { "Examples" = [
     { "Robot Heading" = "examples/heading.md" },
@@ -24,28 +47,7 @@ nav = [
     { "Pinpoint Calibration" = "examples/pinpoint-calibration.md" },
     { "Field-centric Drive" = "examples/field-centric-drive.md" },
   ] },
-  { "Language" = [
-    { "Syntax" = "language/basics.md" },
-    { "Functions" = "language/functions.md" },
-    { "Branching" = "language/branching.md" },
-    { "Loops" = "language/loops.md" },
-    { "Tables" = "language/tables.md" },
-    { "Strings" = "language/strings.md" },
-    { "Errors" = "language/errors.md" },
-  ] },
-  { "On the Robot" = [
-    { "Telemetry" = "robot/telemetry.md" },
-    { "Time" = "robot/time.md" },
-    { "Task" = "robot/task.md" },
-    { "Gamepad" = "robot/gamepad.md" },
-    { "Battery" = "robot/battery.md" },
-    { "IMU" = "robot/imu.md" },
-    { "Motors" = "robot/motors.md" },
-    { "Servos" = "robot/servos.md" },
-    { "Pinpoint" = "robot/pinpoint.md" },
-    { "Publish" = "robot/publish.md" },
-  ] },
-  { "References" = [
+  { "Reference" = [
     { "Function Reference" = "reference/functions.md" },
     { "Differences" = "reference/differences.md" },
     { "REPL" = "reference/repl.md" },
@@ -60,6 +62,7 @@ extra_css = ["stylesheets/extra.css"]
 generator = false
 
 [project.theme]
+custom_dir = "overrides"
 font = { text = "Instrument Sans" }
 features = [
   "content.code.copy",
@@ -67,6 +70,7 @@ features = [
   "navigation.instant",
   "navigation.sections",
   "navigation.tabs",
+  "navigation.tabs.sticky",
   "search.highlight",
 ]
 
@@ -88,6 +92,8 @@ repo = "fontawesome/brands/github"
 [project.markdown_extensions]
 admonition = {}
 attr_list = {}
+md_in_html = {}
 toc.permalink = true
 pymdownx.highlight = {}
 pymdownx.superfences = {}
+pymdownx.emoji = { emoji_index = "zensical.extensions.emoji.twemoji", emoji_generator = "zensical.extensions.emoji.to_svg" }

@@ -29,6 +29,7 @@ do differ from Lua, list it under "Differences" in
 | `test/ftc-stubs/` | Stand-ins for the FTC SDK classes, so `src/ftc` can be tested off the robot. |
 | `docs/` | The user manual, published as a static site with Zensical. |
 | `zensical.toml` | Site settings: navigation, theme and Markdown extensions. |
+| `overrides/` | Theme templates that put the Guides, Examples and Reference tabs in the header. |
 | `pyproject.toml` | The one Python dependency (Zensical), used with `uv`. |
 | `build.sh` | Amalgamates, compiles, checks that the runtime compiles without `src/lua/`, runs every test, then compile-checks the single file. CI runs it too. |
 

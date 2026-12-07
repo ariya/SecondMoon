@@ -1,25 +1,59 @@
 ---
 hide:
-  - title
+  - navigation
+  - toc
+  - footer
 ---
 
-**Second Moon** makes programming your
-[FTC robot](https://www.firstinspires.org/programs/ftc/) fast and fun.
+<div class="sm-hero" markdown>
+<div class="sm-hero__text" markdown>
 
-- **Easy to learn.** Simple Lua, great for beginners.
-- **Live coding.** Instant, no compile or deploy.
-- **Code anywhere.** Phone or tablet, no laptop needed.
+# Instant robot coding
 
-Once Second Moon is [running](setup.md), open the
-[Notebook](notebook.md) in a web browser and control the robot right away:
-[tune the launcher PID](examples/pidf-tuning.md),
-[adjust the drivetrain](examples/speed-adjustment.md), or
-[calibrate the odometry](examples/pinpoint-calibration.md), and see
-the result at once. No more waiting through the
-[long cycle](https://ftc-docs.firstinspires.org/en/latest/programming_resources/)
-of build, deploy, and restart.
+**Second Moon** is a live scripting environment for your FTC robot. Type a
+command in the Notebook and the robot responds at once. No more waiting
+through the long cycle of build, deploy, and restart.
 
-![Notebook window](notebook.png){ .screenshot width="749" }
+[Get started](setup.md){ .md-button .md-button--primary }
+[See examples](examples/heading.md){ .md-button }
+
+</div>
+<div class="sm-hero__image" markdown>
+
+![Notebook window](notebook.png){ .screenshot }
+
+</div>
+</div>
+
+<div class="sm-features" markdown>
+<div markdown>
+
+### :lucide-graduation-cap: Easy to learn
+
+Simple Lua, great for beginners. One short function to access motors,
+servos, the odometry, the gamepad, etc.
+
+</div>
+<div markdown>
+
+### :lucide-zap: Live coding
+
+Tune the launcher PID, adjust the drivetrain, or calibrate the odometry,
+and see the result at once. [Try the examples](examples/heading.md) and
+have your robot moving in minutes.
+
+</div>
+<div markdown>
+
+### :lucide-tablet-smartphone: Code anywhere
+
+No laptop required. No Android Studio is necessary. Works in any web
+browser, so you can code from a tablet, or even from your phone.
+
+</div>
+</div>
+
+## Quick tour
 
 The examples in this manual are written as a transcript. What you type
 comes after the `> ` prompt, and the result appears on the next lines.

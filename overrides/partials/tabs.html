@@ -1,0 +1,11 @@
+{#- Only sections become tabs; the home page is reached through the logo. -#}
+{% import "partials/tabs-item.html" as item with context %}
+<nav class="md-tabs" aria-label="{{ lang.t('tabs') }}" data-md-component="tabs">
+  <ul class="md-tabs__list">
+    {% for nav_item in nav.items %}
+      {% if nav_item.children %}
+        {{ item.render(nav_item) }}
+      {% endif %}
+    {% endfor %}
+  </ul>
+</nav>
