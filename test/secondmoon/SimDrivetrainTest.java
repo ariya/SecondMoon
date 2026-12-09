@@ -81,24 +81,25 @@ public final class SimDrivetrainTest {
 
     public static void main(String[] args) {
         SimDrivetrainTest t = new SimDrivetrainTest();
-        // At power 0.3 a wheel rolls 0.3 * 5.2 turns/s * 12.87 in = 20.1 in/s.
-        // With tau = 0.2 s it lags 0.2 s behind when starting and coasts 0.2 s
-        // further when stopped, so 3 s of driving covers 3 s worth: 60.2 in.
+        // At power 0.3 a wheel aims for 0.3 * 7.25 turns/s * 12.87 in * 0.92 = 25.8 in/s,
+        // but the drag holds it 30 in/s² * 0.12 s = 3.6 in/s below that: 22.1 in/s.
+        // Starting and stopping about cancel out, so 3 s of driving covers a
+        // little less than 3 s worth: 65.4 in.
         t.move("0.3, 0, 0", 3);
-        check("60.2 0.0 0", t.pose(), "forward");
+        check("65.4 0.0 0", t.pose(), "forward");
         check("0", t.feed("imu.yaw()"), "driving straight does not turn");
         t.move("0, 0.3, 0", 3);
-        check("60.2 -60.2 0", t.pose(), "strafe right");
+        check("65.4 -65.4 0", t.pose(), "strafe right");
         t.move("-0.3, 0, 0", 3);
         t.move("0, -0.3, 0", 3);
         check("0.0 0.0 0", t.pose(), "a square ends where it started");
 
         // A positive rotate turns right (clockwise), so the heading goes down.
-        // The wheels roll 60.2 in on a circle of radius 13 in (7 + 6), so 265
-        // degrees.
-        t.move("0, 0, 0.3", 3);
-        check("0.0 0.0 -265", t.pose(), "turn on the spot");
-        check("95", t.feed("math.floor(math.deg(imu.yaw()) + 0.5)"), "imu.yaw wraps to -180..180");
+        // The wheels roll about 44 in in 2 s, on a circle of radius 12 in (7 + 5),
+        // so 209 degrees.
+        t.move("0, 0, 0.3", 2);
+        check("0.0 0.0 -209", t.pose(), "turn on the spot");
+        check("151", t.feed("math.floor(math.deg(imu.yaw()) + 0.5)"), "imu.yaw wraps to -180..180");
         check("", t.feed("imu.reset_yaw()"), "reset yaw");
         check("0", t.feed("imu.yaw()"), "yaw is 0 after reset");
 
@@ -109,7 +110,7 @@ public final class SimDrivetrainTest {
         check("0.5", t.feed("motor.power(\"front_left_drive\")"), "power still reads back");
         t.feed("motor.set_power(\"front_left_drive\", 0)");
 
-        // Floating, the wheels coast 0.5 s further instead of 0.2 s: 6 in more.
+        // Floating, the wheels coast instead of braking, but the drag still stops the robot soon: 2.4 in more.
         t.clock.seconds(3);
         double[] start = t.drivetrain.pose();
         t.feed("motor.set_zero_power_behavior(\"front_left_drive\", \"float\")"
@@ -118,7 +119,7 @@ public final class SimDrivetrainTest {
                 + " motor.set_zero_power_behavior(\"back_right_drive\", \"float\")");
         t.move("0.3, 0, 0", 3);
         double[] end = t.drivetrain.pose();
-        check("66.2", String.valueOf(round(Math.hypot(end[0] - start[0], end[1] - start[1]), 10)), "floats further");
+        check("67.8", String.valueOf(round(Math.hypot(end[0] - start[0], end[1] - start[1]), 10)), "floats further");
 
         System.out.println((count - failures) + "/" + count + " passed");
         if (failures > 0) {

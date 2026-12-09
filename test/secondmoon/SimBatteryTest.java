@@ -61,9 +61,9 @@ public final class SimBatteryTest {
             m.setPower(1);
         }
         clock.seconds(0.01);
-        t.check("9.93", "battery.voltage()"); // four motors starting at full power
+        t.check("9.85", "battery.voltage()"); // four motors starting at full power
         clock.seconds(3);
-        t.check("12.07", "battery.voltage()"); // cruising at full speed
+        t.check("12.27", "battery.voltage()"); // cruising at full speed
         for (SimMotor m : robot.motors) {
             m.setPower(0);
         }
@@ -90,8 +90,8 @@ public final class SimBatteryTest {
         }
         robot.shooter.setVelocity(0);
         clock.seconds(5);
-        t.check("12.69", "battery.voltage()");
-        check("7", String.valueOf(Math.round((before - battery.charge()) * 100)), "percent of the charge a match uses");
+        t.check("12.68", "battery.voltage()");
+        check("8", String.valueOf(Math.round((before - battery.charge()) * 100)), "percent of the charge a match uses");
     }
 
     public static void main(String[] args) {

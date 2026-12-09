@@ -134,13 +134,15 @@ final class SimMotor implements DcMotorEx {
     }
 
     /**
-     * A goBILDA 5203 motor at 312 RPM (537.7 ticks per turn) driving a wheel,
-     * with no encoder plugged in: 9.2 A at stall, and about 1.5 A to roll its
-     * share of the robot at full speed. Left to float, the robot rolls on
-     * for about a second, slowed by the friction of the rollers.
+     * A goBILDA 5203 motor at 435 RPM (384.5 ticks per turn) driving a wheel,
+     * with no encoder plugged in: 9.2 A at stall. Its load is the robot, which
+     * the robot moves with all four wheels: see SimRobot. The time constant is
+     * for the weight of the robot, though the grip of the tires limits it
+     * too. Left to float, the robot rolls on for about a second, slowed by the
+     * friction of the rollers.
      */
     static SimMotor driveWheel(VoltageSensor battery, Clock clock, SimRobot robot) {
-        return new SimMotor(312 / 60.0 * 537.7, 537.7, 0.2, 0.5, 9.2, 1.5, false, battery, clock, robot);
+        return new SimMotor(435 / 60.0 * 384.5, 384.5, 0.12, 0.5, 9.2, 0, false, battery, clock, robot);
     }
 
     private double sign() {
@@ -221,6 +223,46 @@ final class SimMotor implements DcMotorEx {
         }
         amps = total > 0 ? coulombs / total : 0;
         return ticks / ticksPerRev;
+    }
+
+    /**
+     * For a wheel whose speed the robot decides, since the wheels push one
+     * robot together: runs the controller for dt seconds and returns the speed
+     * the motor drives toward, in turns per second. The caller holds the lock.
+     */
+    double command(double dt) {
+        if (mode == RunMode.RUN_USING_ENCODER) {
+            untilControl -= dt;
+            if (untilControl <= 1e-9) {
+                control();
+                untilControl += CONTROL_SECONDS;
+            }
+        }
+        return commanded(maxSpeed()) / ticksPerRev;
+    }
+
+    /** How fast the motor follows its command now, as tau of a first-order response. The caller holds the lock. */
+    double responseTime() {
+        return zeroPowerBehavior == ZeroPowerBehavior.FLOAT && zeroPower() ? coastTau : tau;
+    }
+
+    /**
+     * After command: the wheel turned at speed for dt seconds, in turns per
+     * second, and turns at next now. The current follows from the gap to the
+     * command, as in step. The caller holds the lock.
+     */
+    void roll(double command, double speed, double next, double dt) {
+        double max = maxSpeed();
+        double target = command * ticksPerRev;
+        double moved = speed * ticksPerRev * dt;
+        double gap = (target - speed * ticksPerRev) * dt;
+        double motorAmps = (stallAmps * gap + loadAmps * moved) / (freeSpeed * dt);
+        double applied = max > 0 ? target / max : 0;
+        amps = Math.max(0, applied * motorAmps);
+        velocity = next * ticksPerRev;
+        if (hasEncoder && mode != RunMode.STOP_AND_RESET_ENCODER) {
+            count += moved;
+        }
     }
 
     /**

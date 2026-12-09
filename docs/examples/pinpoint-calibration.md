@@ -338,5 +338,5 @@ During the checking turn it stays at 0, so the offsets are right, and the
 Pinpoint is now set up with them. From now on, use the
 [`pinpoint.init`](../robot/pinpoint.md#init) it printed in your program.
 
-Next, use it to drive relative to the field with a
-[field-centric drive](field-centric-drive.md).
+Next, let the robot measure how fast it can drive and turn with
+[Drive Limits](drive-limits.md).

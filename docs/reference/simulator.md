@@ -95,13 +95,21 @@ Flywheel then takes about 3 s, rather than 0.4 s, to lose 63% of its speed.
 The mecanum drivetrain has the four motors of the
 [Mecanum Drive](../examples/mecanum-drive.md) example, named `"front_left_drive"`,
 `"front_right_drive"`, `"back_left_drive"` and `"back_right_drive"`. They are
-312 RPM motors (for example goBILDA's
-[5203 Series](https://www.gobilda.com/5203-series-yellow-jacket-planetary-gear-motor-19-2-1-ratio-24mm-length-8mm-rex-shaft-312-rpm-3-3-5v-encoder/))
+435 RPM motors (for example goBILDA's
+[5203 Series](https://www.gobilda.com/5203-series-yellow-jacket-planetary-gear-motor-13-7-1-ratio-24mm-length-8mm-rex-shaft-435-rpm-3-3-5v-encoder/))
 on 104 mm mecanum wheels, with the left two mounted the
-other way round, so a program reverses them as on a real robot. Each follows
-the same first-order response, with a time constant of 0.2 s for the weight of
-the robot, and the robot moves by how far each wheel rolled, without slipping.
-At power 0.3 it drives about 20 inches per second. With [`"float"`](../robot/motors.md#set_zero_power_behavior), the wheels
+other way round, so a program reverses them as on a real robot. The
+friction of the rollers holds the wheels to 92% of the motors' free speed.
+Driving follows a first-order response with a time constant of 0.12 s, but the
+tires can only grip so hard, so the motors cannot speed the robot up or slow
+it down by more than 155 inches per second per second. Drag from the rollers
+and bearings always slows it down by another 30, so it speeds up at about 125
+in/s² at most and brakes at about 185 in/s². Turning on the spot responds faster, in about half the time, since most of
+the weight is close to the center. At power 0.3 it drives about 22 inches per
+second. At full power on a charged battery, it reaches about 82 inches per
+second, rolls about 19 inches after the power is cut, and turns at about 7
+radians per second, as the [Drive Limits](../examples/drive-limits.md) example
+measured on a real robot. With [`"float"`](../robot/motors.md#set_zero_power_behavior), the wheels
 coast with a time constant of 0.5 s, so the robot rolls on further after it
 stops.
 
@@ -137,7 +145,7 @@ ready
 {0, 0, 0, 0}
 > time.sleep(1)
 > math.deg(imu.yaw())
--93.383338465633
+-109.29431944142
 > mecanum_drive(0.3, 0, 0)
 {0.3, 0.3, 0.3, 0.3}
 > time.sleep(2)
@@ -145,5 +153,5 @@ ready
 {0, 0, 0, 0}
 > time.sleep(1)
 > pinpoint.pose()
-{x = -2.565723630041, y = -42.042032411747, heading = -1.6317978686052}
+{x = -15.163082373024, y = -43.312732057499, heading = -1.9075457279792}
 ```
