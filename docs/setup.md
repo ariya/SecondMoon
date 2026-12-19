@@ -1,6 +1,7 @@
 # Setup
 
-![Setup with a laptop and the robot](setup.jpg){ width="850" }
+![A laptop on the left, with SecondMoon.java above it, the Control Hub on the robot in the middle, and the Driver Station with a gamepad on the right. A pulse goes from SecondMoon.java to the laptop, then on to the Control Hub. The laptop uploads SecondMoon.java to the Control Hub, and also talks to it over WiFi on port 9002 for the Notebook. The Driver Station talks to it over WiFi to INIT and START the OpMode.](setup.svg#only-light)
+![A laptop on the left, with SecondMoon.java above it, the Control Hub on the robot in the middle, and the Driver Station with a gamepad on the right. A pulse goes from SecondMoon.java to the laptop, then on to the Control Hub. The laptop uploads SecondMoon.java to the Control Hub, and also talks to it over WiFi on port 9002 for the Notebook. The Driver Station talks to it over WiFi to INIT and START the OpMode.](setup-dark.svg#only-dark)
 
 Second Moon is a single OpMode, `SecondMoon.java`, that runs on the robot. It
 also serves the [Notebook](notebook.md), a page where you talk to the robot
